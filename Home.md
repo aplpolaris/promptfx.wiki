@@ -1,6 +1,6 @@
 # Build Troubleshooting
 
-PromptFx uses the ``[Java](https://www.oracle.com/corporate/features/understanding-java-9-modules.html)`` ``[module system](https://www.baeldung.com/java-9-modularity), which has some advantages but can complicate the build process. Some common issues and fixes are described below.
+PromptFx uses the [Java](https://www.oracle.com/corporate/features/understanding-java-9-modules.html) [module system](https://www.baeldung.com/java-9-modularity), which has some advantages but can complicate the build process. Some common issues and fixes are described below.
 
 ## IntelliJ
 
