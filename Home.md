@@ -4,6 +4,8 @@ PromptFx uses the ``[Java](https://www.oracle.com/corporate/features/understandi
 
 ## IntelliJ
 
+IntelliJ run/debug configurations (in the `Run/Edit Configurations...` dialog) may need to be modified to run/debug PromptFx.
+
 When running the PromptFx application within IntelliJ, you'll need to add a few VM options to explicitly open modules for use with `TornadoFx` (`--add-opens javafx.graphics/javafx.scene=tornadofx,javafx.graphics/javafx.scene=tornadofx`):
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/55c717ce-46c7-4465-a308-4d0c8c8f7f6b)
