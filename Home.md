@@ -12,7 +12,7 @@ When running the PromptFx application within IntelliJ, you'll need to add a few 
 - ``--add-opens javafx.controls/javafx.scene.control.skin=tornadofx``
 - ``--add-reads kotlin.stdlib=kotlinx.coroutines.core``
 
-![image](https://github.com/aplpolaris/promptfx/assets/13057929/55c717ce-46c7-4465-a308-4d0c8c8f7f6b)
+![image](https://github.com/aplpolaris/promptfx/assets/13057929/d588915c-a8bf-47d7-8b34-b1889fe6ba38)
 
 When running tests within IntelliJ, you may need to add an `--add-reads kotlin.stdlib=kotlinx.coroutines.core`:
 
