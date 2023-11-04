@@ -4,7 +4,7 @@ PromptFx is designed to help you (i) rapidly create and test prompts and other g
 
 # UI Documentation
 
-See [PromptFx UI](https://github.com/aplpolaris/promptfx/wiki/ui/Overview).
+See [[UI Overview]].
 
 # Build Troubleshooting
 
