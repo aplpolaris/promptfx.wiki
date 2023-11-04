@@ -1,4 +1,4 @@
-* [[Main]]
+* [[Home]]
 * [[UI Overview]]
   * [[OpenAI API]] views
   * [[Tools]] views
