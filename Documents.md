@@ -1,6 +1,4 @@
-# Document Views
-
-## Document Q&A View
+# Document Q&A View
 
 The `Document Q&A` tab is the default view. This lets you "ask questions" of a folder of local documents on your system, using OpenAI's Ada embedding model to retrieve relevant document chunks, and using context-augmented prompting to answer questions. In the view below, a question is being asked on a collection of research papers.
 
@@ -16,7 +14,7 @@ In "full screen mode" (see button on toolbar), PromptFx provides a more elegant 
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/a063f5b3-59be-4b87-b0ef-76d5d22a9fa6)
 
-## Document Insights View
+# Document Insights View
 
 This view allows multi-step document processing over a folder on your local machine, and is in early development.
 
