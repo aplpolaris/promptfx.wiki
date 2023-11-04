@@ -1,10 +1,10 @@
-# Tools Views
-
-Under `Tools`, PromptFx provides views for working with prompts.
+# Prompt Library View
 
 The `Prompt Library` view shows built-in and custom prompts.
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/5e1b45a5-5f6e-442f-a9b9-efb88a30d184)
+
+# Prompt Template View
 
 The `Prompt Template` view for experimenting with prompts. Enter the template at top, using [mustache](https://mustache.github.io/) syntax, and it will provide a list of inputs. This can be used, e.g. to quickly try different models, tweak the prompt template, etc.
 
