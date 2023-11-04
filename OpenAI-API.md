@@ -1,5 +1,3 @@
-## OpenAI API Views
-
 The `OpenAI API` tab contains a number of views designed for exercising the OpenAI API, including `completions/`, `chat/`, `images/`, `embeddings/`, `audio/`, and more. These are similar to the API playground at https://platform.openai.com/playground, and should be self-explanatory.
 
 The **Models** view is shown below. Clicking `Run` will retrieve a list of models and is a good way to ensure the application is able to access the OpenAI API.
