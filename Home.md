@@ -6,11 +6,17 @@ PromptFx is designed to help you (i) rapidly create and test prompts and other g
 
 See [[UI Overview]].
 
-# Build Troubleshooting
+# Troubleshooting
+
+## Installing and Running PromptFx
+
+(tbd)
+
+## Building PromptFx
 
 PromptFx uses the [Java](https://www.oracle.com/corporate/features/understanding-java-9-modules.html) [module system](https://www.baeldung.com/java-9-modularity), which has some advantages but can complicate the build process. Some common issues and fixes are described below.
 
-## IntelliJ
+### IntelliJ
 
 IntelliJ run/debug configurations (in the `Run/Edit Configurations...` dialog) may need to be modified to run/debug PromptFx.
 
