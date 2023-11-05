@@ -1,5 +1,5 @@
 * [[Home]]
-  * [Installation & Troubleshooting](https://github.com/aplpolaris/promptfx/wiki#build-troubleshooting)
+  * [Installation & Troubleshooting](https://github.com/aplpolaris/promptfx/wiki#troubleshooting)
 * [[UI Overview]]
   * [[OpenAI API]] views
   * [[Tools]] views
