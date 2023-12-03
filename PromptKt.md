@@ -11,9 +11,38 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 # Command-Line Utilities
 
+## `LocalDocumentManager`
+
+`LocalDocumentManager` manages document processing without embeddings, using a command-line script, with the following arguments:
+```
+Arguments expected:
+  <root folder> <options>
+Options:
+  --reindex-all
+  --reindex-new (default)
+  --max-chunk-size=<size> (default 1000)
+  --index-file=<file> (default docs.json)
+```
+
+The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, and will preprocess documents, extracting plaintext, before breaking them up into chunks. The chunk information is saved in the target file, with the following schema. Note that the id provides an absolute path to the plaintext file, while the sections indicate the first and last characters of the chunk within this file.
+```json
+{
+  "documents" : [ {
+    "metadata" : {
+      "id" : "(absolute path to file.txt)"
+    },
+    "sections" : [ {
+      "first" : 0,
+      "last" : 2670
+    }, ... 
+    ]
+  }, ...
+}
+```
+
 ## `LocalEmbeddingIndex`
 
-`LocalEmbeddingIndex` can be used to break up documents into chunks using a command-line script, with the following arguments:
+`LocalEmbeddingIndex` is similar to `LocalDocumentManager`, but also calculates embedding vectors for chunks. It executes using a command-line script with the following arguments:
 ```
   Arguments expected:
     <root folder> <options>
@@ -23,3 +52,21 @@ Many of these features resemble features of [LangChain](https://python.langchain
     --max-chunk-size=<size> (default 1000)
 ```
 
+The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, and will preprocess documents, extracting plaintext, before breaking them up into chunks. It then calculates embedding vectors for each chunk, saving the chunk information and associated vectors to `embeddings.json` with the following schema:
+```json
+{
+  "(absolute path to file.txt)" : {
+    "path" : "(absolute path to file.txt)",
+    "sections" : [ {
+      "embedding" : [ 0.1, 0.2, ... ],
+      "start" : 0,
+      "end" : 919
+    }, ...
+    ]
+  }, ...
+}
+```
+
+Currently, this uses OpenAI's API embedding model. In the future, we plan to add parameters to specify:
+- other embedding models
+- alternate embedding files
