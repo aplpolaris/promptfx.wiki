@@ -40,6 +40,12 @@ The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, an
 }
 ```
 
+In the future, we plan to add parameters to specify:
+- option to include chunk text in JSON output
+- alternate chunking strategies
+- hierarchical and/or multiple simultaneous chunking strategies
+- automatic embedding calculations
+
 ## `LocalEmbeddingIndex`
 
 `LocalEmbeddingIndex` is similar to `LocalDocumentManager`, but also calculates embedding vectors for chunks. It executes using a command-line script with the following arguments:
@@ -70,3 +76,4 @@ The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, an
 Currently, this uses OpenAI's API embedding model. In the future, we plan to add parameters to specify:
 - other embedding models
 - alternate embedding files
+- lower precision vectors
