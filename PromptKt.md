@@ -11,9 +11,9 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 # Command-Line Utilities
 
-## `tri.ai.text.chunks.LocalDocumentManager`
+## `LocalDocumentManager`
 
-`LocalDocumentManager` manages document processing without embeddings, using a command-line script, with the following arguments:
+`tri.ai.text.chunks.LocalDocumentManager` manages document processing without embeddings, using a command-line script, with the following arguments:
 ```
 Arguments expected:
   <root folder> <options>
@@ -46,9 +46,9 @@ In the future, we plan to add parameters to specify:
 - hierarchical and/or multiple simultaneous chunking strategies
 - automatic embedding calculations
 
-## `tri.ai.embedding.LocalEmbeddingIndex`
+## `LocalEmbeddingIndex`
 
-`LocalEmbeddingIndex` is similar to `LocalDocumentManager`, but also calculates embedding vectors for chunks. It executes using a command-line script with the following arguments:
+`tri.ai.embedding.LocalEmbeddingIndex` is similar to `LocalDocumentManager`, but also calculates embedding vectors for chunks. It executes using a command-line script with the following arguments:
 ```
   Arguments expected:
     <root folder> <options>
