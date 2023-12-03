@@ -11,7 +11,7 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 # Command-Line Utilities
 
-## `LocalDocumentManager`
+## `tri.ai.text.chunks.LocalDocumentManager`
 
 `LocalDocumentManager` manages document processing without embeddings, using a command-line script, with the following arguments:
 ```
@@ -46,7 +46,7 @@ In the future, we plan to add parameters to specify:
 - hierarchical and/or multiple simultaneous chunking strategies
 - automatic embedding calculations
 
-## `LocalEmbeddingIndex`
+## `tri.ai.embedding.LocalEmbeddingIndex`
 
 `LocalEmbeddingIndex` is similar to `LocalDocumentManager`, but also calculates embedding vectors for chunks. It executes using a command-line script with the following arguments:
 ```
@@ -77,3 +77,13 @@ Currently, this uses OpenAI's API embedding model. In the future, we plan to add
 - other embedding models
 - alternate embedding files
 - lower precision vectors
+
+# Command-Line Chat (Experimental)
+
+## `OpenAiSimpleChat`
+
+`tri.ai.openai.apps.OpenAiSimpleChat` is a simple example of command-line chat with GPT 3.5 and a history limit of 10 messages. It cannot currently be configured, but could easily be copied and customized.
+
+## `OpenAiMemoryChat`
+
+`tri.ai.openai.apps.OpenAiMemoryChat` is an experimental chat with GPT 3.5 where chat history is saved along with embedding vectors and periodic conversation summaries. These embeddings are used to find relevant topics within a long-running conversation, allowing the model to speak to parts of the conversation that happened much earlier, or even within a different session. The conversation, including user input, responses, and conversation summaries, is saved to `memory.json`.
