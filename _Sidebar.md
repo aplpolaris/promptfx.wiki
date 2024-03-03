@@ -10,3 +10,4 @@
   * [[Vision]] views
   * [[Integrations]] views
 * [[PromptKt]]
+  * [[PromptKt Command-Line Tools]]
