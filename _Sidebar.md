@@ -10,4 +10,4 @@
   * [[Vision]] views
   * [[Integrations]] views
 * [[PromptKt]]
-  * [[PromptKt Command-Line Tools]]
+  * [PromptKt Command-Line Tools](https://github.com/aplpolaris/promptfx/wiki/PromptKt#command-line-utilities)
