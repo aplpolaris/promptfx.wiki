@@ -34,9 +34,8 @@ The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, an
     "sections" : [ {
       "first" : 0,
       "last" : 2670
-    }, ... 
-    ]
-  }, ...
+    } ]
+  } ]
 }
 ```
 
@@ -67,9 +66,9 @@ The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, an
       "embedding" : [ 0.1, 0.2, ... ],
       "start" : 0,
       "end" : 919
-    }, ...
+    } ]
     ]
-  }, ...
+  } ]
 }
 ```
 
