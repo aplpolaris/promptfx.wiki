@@ -67,7 +67,7 @@ The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, an
       "start" : 0,
       "end" : 919
     } ]
-  } ]
+  }
 }
 ```
 
@@ -75,6 +75,31 @@ Currently, this uses OpenAI's API embedding model. In the future, we plan to add
 - other embedding models
 - alternate embedding files
 - lower precision vectors
+
+## `AiPromptRunner`
+
+`tri.ai.prompt.run.AiPromptRunner` is designed to execute a batch series of prompts and compile the results in an output file. It executes using a command-line script with the following arguments:
+```
+  Arguments expected:
+    <input file> <output file> <options>
+  Options:
+    --database
+```
+
+Input/output files should be either `.json`, `.yaml`, or `.yml` files. Input files correspond to the object defined in `tri.ai.prompt.run.AiPromptBatchCyclic.kt`. Here is a sample input file:
+
+```yaml
+{
+  "model" : "gpt-3.5-turbo",
+  "prompt" : [ "Give me a friendly saying in {{language}}." ],
+  "promptParams" : {
+  "language" : [ "French", "German", "Japanese", "Spanish" ]
+  },
+  "runs" : 12
+}
+```
+
+The output file will include a unique trace for each prompt execution. The trace includes information about the prompt, the model, the result, and execution details. If the `database` flag is set, these will be divided into different tables, resulting in a much smaller file size. Otherwise, the result will be a list of prompt trace objects, with potentially a lot of duplicated information (such as model configuration).
 
 # Command-Line Chat (Experimental)
 
