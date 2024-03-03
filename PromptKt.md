@@ -63,11 +63,10 @@ The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, an
   "(absolute path to file.txt)" : {
     "path" : "(absolute path to file.txt)",
     "sections" : [ {
-      "embedding" : [ 0.1, 0.2, ... ],
+      "embedding" : [ 0.1, 0.2, 0.3 ],
       "start" : 0,
       "end" : 919
     } ]
-    ]
   } ]
 }
 ```
