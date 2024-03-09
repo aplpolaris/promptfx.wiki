@@ -11,4 +11,4 @@
   * [[Integrations]] views
 * [[PromptKt]]
   * [PromptKt Command-Line Tools](https://github.com/aplpolaris/promptfx/wiki/PromptKt#command-line-utilities)
-  * [[PromptKt Pipeline]]
+  * [[PromptKt Task Pipeline]]
