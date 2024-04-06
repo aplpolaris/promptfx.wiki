@@ -24,20 +24,28 @@ Options:
   --index-file=<file> (default docs.json)
 ```
 
-The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, and will preprocess documents, extracting plaintext, before breaking them up into chunks. The chunk information is saved in the target file, with the following schema. Note that the id provides an absolute path to the plaintext file, while the sections indicate the first and last characters of the chunk within this file.
+The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, and will preprocess documents, extracting plaintext, before breaking them up into chunks. The chunk information is saved in the target file, with the following schema:
+
 ```json
 {
-  "documents" : [ {
+  "version" : "1.0",
+  "metadata" : { },
+  "docs" : [ {
     "metadata" : {
-      "id" : "(absolute path to file.txt)"
+      "id" : "file.txt",
+      "title" : "file",
+      "date" : [ 2024, 4, 2 ],
+      "path" : "file:/D:/path-to-file/file.txt",
+      "relativePath" : "file.txt"
     },
-    "sections" : [ {
+    "chunks" : [ {
       "first" : 0,
       "last" : 2670
     } ]
   } ]
 }
 ```
+This file can be loaded into the `Text Manager` view as described in [[Tools]].
 
 In the future, we plan to add parameters to specify:
 - option to include chunk text in JSON output
@@ -56,20 +64,19 @@ In the future, we plan to add parameters to specify:
     --reindex-new (default)
     --max-chunk-size=<size> (default 1000)
 ```
-
-The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, and will preprocess documents, extracting plaintext, before breaking them up into chunks. It then calculates embedding vectors for each chunk, saving the chunk information and associated vectors to `embeddings.json` with the following schema:
+The document chunker works as described above. This runnable also calculates embedding vectors using the default embedding model, saving the result to `embeddings2.json` in the same folder. Embeddings are associated with chunk metadata as shown here:
 ```json
-{
-  "(absolute path to file.txt)" : {
-    "path" : "(absolute path to file.txt)",
-    "sections" : [ {
-      "embedding" : [ 0.1, 0.2, 0.3 ],
-      "start" : 0,
-      "end" : 919
+    "chunks" : [ {
+      "first" : 0,
+      "last" : 919,
+      "attributes" : {
+        "embeddings" : {
+          "text-embedding-ada-002" : [ 0.0, 0.1 ]
+        }
+      }
     } ]
-  }
-}
 ```
+This file overwrites the default file in [[Documents]] views, and can be loaded into the `Text Manager` view as described in [[Tools]].
 
 Currently, this uses OpenAI's API embedding model. In the future, we plan to add parameters to specify:
 - other embedding models
