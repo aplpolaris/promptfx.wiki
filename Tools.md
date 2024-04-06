@@ -10,18 +10,31 @@ You can view a prompt by selecting it at left, or open the runtime configurable 
 
 The `Prompt Scripting` view is for batch executing a template prompt with a series of inputs.
 
-![image](https://github.com/aplpolaris/promptfx/assets/13057929/48facd7d-7019-4013-92ce-bd805e3e7af1)
+![image](https://github.com/aplpolaris/promptfx/assets/13057929/c33020e4-3ab7-4e06-9904-7a8c0080899d)
 
-* Under `Filter`, you may optionally set either a regex filter or an LLM filter. If the latter, the filter should contain the template field ``{{input}}`` and should be designed to include the word "yes" in the response if an item should be included in the processing.
-* Under `Template`, select or provide a template with the single field ``{{input}}`` to use for all prompts.
-* Under `Inputs`, provide a series of text inputs to batch process. By default, these are assumed to be line separated, but you can set alternate separators under `Scripting Options` (e.g. `\n\n` if each chunk is separated by an empty line).
+Under `Prompt Settings`:
 
-Depending on input, batch processing can consume a lot of tokens, so the default limit on number to process is set to 10. This can be adjusted under `Scripting Options`.
+* select or provide a prompt template with a single field ``{{input}}`` to use for processing all inputs.
 
-The output pane is designed to show any of the following, depending on selection under `Scripting Options`:
-* Unique Results
-* All Results
-* Results as CSV (joining the output on the same line as the input).
+Under `Select Inputs`:
+
+* Use `Inputs` to provide a series of text inputs to batch process. By default, these are assumed to be line separated, but you can set alternate separators under `Data Import` on the parameters pane (e.g. `\n\n` if each chunk is separated by an empty line).
+* There is an option to skip the first line of input (e.g. when processing CSV files) on the parameters pane.
+* Alternately, click the file icon to load content from a file into the text pane
+* You can also use the import icon to load content from a text library JSON file. These files can be generated on the text library view (see below) or in the document views (see [[Documents]]).
+* Use `Filter` to optionally set either a regex filter or an LLM filter. If the latter, the filter should contain the template field ``{{input}}`` and should be designed to include the word "yes" in the response if an item should be included in the processing.
+
+Depending on input, batch processing can consume a lot of tokens, so the default limit on number to process is set to 10. This can be adjusted under `Batch Processing` options on the parameters pane.
+
+The output pane shows a list of results, as well as a text area summarizing the outputs.
+
+* Use the context menu in the list to see prompt details, or to `Try in template view` (or click the paper airplane).
+* You can export the entire list of results as a prompt trace file using the download button.
+* The text area may be populated with multiple text summaries based on selection under `Output Options` on the parameters pane.
+  * `Unique Results` shows a list of unique results with counts of occurence
+  * `All Results` shows a list of all results
+  * `As CSV` shows results as a CSV column appended to input lines
+  * `LLM Summary` creates a summarization of all results using prompts specified under `Result Summarization Template` on the parameters pane.
 
 # Prompt Template View
 
