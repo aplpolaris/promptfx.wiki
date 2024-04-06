@@ -95,12 +95,13 @@ Currently, this uses OpenAI's API embedding model. In the future, we plan to add
 
 Input/output files should be either `.json`, `.yaml`, or `.yml` files. Input files correspond to the object defined in `tri.ai.prompt.trace.batch.AiPromptBatchCyclic.kt`. Here is a sample input file:
 
-```yaml
+```json
 {
+  "id" : "test",
   "model" : "gpt-3.5-turbo",
   "prompt" : [ "Give me a friendly saying in {{language}}." ],
   "promptParams" : {
-  "language" : [ "French", "German", "Japanese", "Spanish" ]
+    "language" : [ "French", "German", "Japanese", "Spanish" ]
   },
   "runs" : 12
 }
