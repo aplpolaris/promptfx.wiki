@@ -1,7 +1,7 @@
 * [[Home]]
   * [Installation & Troubleshooting](https://github.com/aplpolaris/promptfx/wiki#troubleshooting)
 * [[UI Overview]]
-  * [[API|UI API]] views
+  * [[API|API Tab]] views
   * [[Tools]] views
   * [[Documents]] views
   * [[Text]] views
