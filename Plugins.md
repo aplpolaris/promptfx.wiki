@@ -81,3 +81,33 @@ For use in the UI, there is an additional layer setting a *policy* via `PromptFx
 Currently, the UI policy is hard-coded to the `PromptFxPolicyUnrestricted` implementation, which loads models from all available `TextPlugin`s. The policy is available for use within the UI via the global object `PromptFxModels`.
 
 ### Managing UI Views via `NavigableWorkspaceView`
+
+(TBD: rename this to `NavigableWorkspaceViewPlugin`)
+
+PromptFx views are designed to be configured and connected independently, making it easy to add a new view to any of the existing category tabs. All views within tabs are configured and registered as instances of `NavigableWorkspaceView`. This interface defines a view's *category*, *name*, and *affordances*, along with the ability to *dock* the view within a workspace. An implementation `NavigableWorkspaceViewImpl` provides default support for docking a *tornadofx* `UIComponent`.
+
+The `NavigableWorkspaceView` is usually quite simple, e.g. for the translation view:
+```kotlin
+class TranslationPlugin : NavigableWorkspaceViewImpl<TranslationView>("Text", "Translation", WorkspaceViewAffordance.INPUT_ONLY, TranslationView::class)
+```
+This serves primarily to determine where the view shows up in the UI (here under the `Translation` link on the `Text` tab) and specify some input/output options (affordances).
+
+#### UI View Affordances
+
+The following affordance options are available for views (`WorkspaceViewAffordance`):
+* `NONE` - no input/output support
+* `INPUT_ONLY` - accepts input text
+* `COLLECTION_ONLY` - accepts input of collections
+* `INPUT_AND_COLLECTION` - accepts input of both text and collections
+
+Here, "collection" indicates a collection of text chunks, e.g. as used in the *Text Library* and *Document Q&A* views.
+
+### Managing Standardized View Layouts with `AiTaskView`
+
+While technically a view plugin can use any JavaFx component for its view, most views in PromptFx use the abstract class `AiTaskView` for layout consistency. This abstrac class includes designated input, output, parameters, and execution sections, each of which can be enabled/disabled as needed by sub-classes. Additional functionality is provided in the abstract classes `AiPlanTaskView` and `RuntimePromptView`. Here is a brief summary of the differences between these:
+
+* `AiTaskView` - most general, with support for input, output, and parameters section, and *Run* button attached to an abstract `suspend fun processUserInput(): AiPipelineResult`
+* `AiPlanTaskView` - implements `processUserInput()` via an abstract `fun plan(): AiPlanner`
+* `RuntimePromptView` - implements `AiPlanTaskView`, with `plan()` consisting of a single text completion call where the prompt is formed from a user input string and template parameters
+
+
