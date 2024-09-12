@@ -32,3 +32,11 @@ When running tests within IntelliJ, you may need to add an `--add-reads kotlin.s
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/ad38cf1b-f68b-403f-9efe-550457cb40b2)
 
+## Running Tests
+
+PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to customize test execution. In IntelliJ, you can selectively execute integration tests using the `Tags` configuration option in the `Run/Debug Configurations` dialog:
+
+![image](https://github.com/user-attachments/assets/2cc67364-5f77-40a0-bf1c-958bae7603f6)
+
+By default, tests tagged with `gemini` and `openai` are excluded when running `mvn test` from the command-line.
+
