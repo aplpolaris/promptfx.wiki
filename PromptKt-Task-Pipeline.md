@@ -11,16 +11,16 @@ Here is a sample execution of a chain of three tasks, where we need `Task a` to 
     fun testExecuteChain() = runTest {
         val results = AiPipelineExecutor.execute(
             listOf(GoTask("a"), GoTask("b", setOf("a")), GoTask("c", setOf("b"))),
-            PrintMonitor()).results
+            PrintMonitor()).interimResults
         assertEquals(3, results.size)
-        assertEquals("go", results["a"]?.value)
-        assertEquals("go", results["b"]?.value)
-        assertEquals("go", results["c"]?.value)
+        assertEquals("go", results["a"]?.firstValue!!)
+        assertEquals("go", results["b"]?.firstValue!!)
+        assertEquals("go", results["c"]?.firstValue!!)
     }
 
     class GoTask(id: String, deps: Set<String> = setOf()): AiTask<String>(id, null, deps) {
-        override suspend fun execute(inputs: Map<String, AiTaskResult<*>>, monitor: AiTaskMonitor) =
-            AiTaskResult.result("go", modelId = null)
+        override suspend fun execute(inputs: Map<String, AiPromptTraceSupport<*>>, monitor: AiTaskMonitor) =
+            AiPromptTrace(outputInfo = AiOutputInfo(listOf("go")))
     }
 ```
 
