@@ -12,7 +12,7 @@ The PromptFx User Interface is divided into:
 
 PromptFx has views for testing AI/ML models and for a number of basic applications. These views are organized into tabs on the left side of the UI:
 
-- The [[OpenAI API]] tab contains views for testing [OpenAI API](https://platform.openai.com/docs/api-reference) functionality.
+- The [[API Tab]] contains views for testing basic API and model functionality.
 - The [[Tools]] tab contains views for testing prompts.
 - The [[Documents]] tab contains views for working with documents, including document Q&A and other tasks.
 - The [[Text]] tab contains views for natural language processing (NLP) and basic text processing (e.g. summarization, translation, sentiment analysis, etc.)
