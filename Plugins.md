@@ -110,4 +110,38 @@ While technically a view plugin can use any JavaFx component for its view, most 
 * `AiPlanTaskView` - implements `processUserInput()` via an abstract `fun plan(): AiPlanner`
 * `RuntimePromptView` - implements `AiPlanTaskView`, with `plan()` consisting of a single text completion call where the prompt is formed from a user input string and template parameters
 
+### Configuring `RuntimePromptView`s
 
+`RuntimePromptView` is defined for configuration at runtime. Here is a sample entry in `views.yaml` for the translation view:
+```yaml
+translation:
+  category: Text
+  title: Translation
+  description: Translate text from one language to another.
+  modeOptions:
+    - id: translation
+      templateId: instruct
+      label: Language
+  promptConfig:
+    id: translate-text
+  isShowModelParameters: true
+```
+
+These settings are as follows:
+
+- `category` determines the tab the view will be placed in
+- `title` is the view's title
+- `description` is the short description for the view shown under the title
+- `modeOptions` contains a list of user-configurable parts of a prompt template
+  - `id` is a unique identifier that will be cross-referenced with lists in `modes.yaml` to give the user a list of options to choose from
+  - `templateId` is the mustache template parameter that will show up in the prompt
+  - `label` is the UI label displayed
+- `promptConfig` provides the `id` of the prompt template to be used, and an optional `isVisible` flag to hide the prompt (defaults to true)
+- `isShowModelParameters` is a flag that can be used to hide model parameters (required)
+- `isShowMultipleResponseOption` is an optional flag that can be used to show the multiple response option even if model parameters are not visible (defaults to false)
+
+Here is how the above configuration shows up in the UI:
+
+![image](https://github.com/user-attachments/assets/d146ad02-d5ff-45a7-a9e5-060f60cc0182)
+
+These configurations can be overridden at runtime within the `config/views.yaml` file.
