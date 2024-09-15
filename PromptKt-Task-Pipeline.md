@@ -33,10 +33,14 @@ This requires implementing the `AiTask` interface with custom execution logic, a
 An `AiTask` is required to implement the following:
 
 ```kotlin
-    abstract suspend fun execute(inputs: Map<String, AiTaskResult<*>>, monitor: AiTaskMonitor): AiTaskResult<T>
+    /**
+     * A task that can be executed, using a table of input results indexed by key.
+     * Input types are not specified.
+     */
+    abstract suspend fun execute(inputs: Map<String, AiPromptTraceSupport<*>>, monitor: AiTaskMonitor): AiPromptTraceSupport<T>
 ```
 
-The `AiTaskResult<T>` object contains a nullable value of type `T?`, or optionally a `Throwable` error. It also has an optional reference to the `modelId` used to generate the result.
+The `AiPromptTraceSupport<T>` object may contain information about the prompt (`AiPromptInfo`), the model (`AiModelInfo`), the execution (`AiExecInfo`), and the output (`AiOutputInfo<T>`). Of these, only execution info is required. This allows tracking of everything from the direct output of the task to errors to prompt and model settings.
 
 In general, tasks can be any asynchronous call, and do not need to have any AI-specific code.
 
