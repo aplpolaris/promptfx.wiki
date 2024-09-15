@@ -142,6 +142,6 @@ These settings are as follows:
 
 Here is how the above configuration shows up in the UI:
 
-![image](https://github.com/user-attachments/assets/d146ad02-d5ff-45a7-a9e5-060f60cc0182)
+![image](https://github.com/user-attachments/assets/dfe61c89-725d-4ddd-aed7-4af0fec90f5b)
 
 These configurations can be overridden at runtime within the `config/views.yaml` file.
