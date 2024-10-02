@@ -56,6 +56,6 @@ The `Prompt Validator` view is for testing an initial prompt using a secondary e
 
 The `Prompt Trace History` view can be used to view a log of most prompt executions that have been run in PromptFx. You can also filter by view, by model, by status (`success`, `error`, or `missing value`), and by type (`intermediate result`, `final result`, or `unknown`). You can also export the list of filtered prompt traces as a JSON file.
 
-You can also use context menus to (i) open a result in the `Prompt Trace History` view, or (ii) "send" a result in the history view to a compatible processing view.
+You can also use context menus to (i) open a result in the `Prompt Trace History` view, or (ii) "send" a result in the history view to the template view or a compatible processing view.
 
 ![image](https://github.com/user-attachments/assets/78cee0aa-ba8a-44f9-b142-84dec7590a54)
