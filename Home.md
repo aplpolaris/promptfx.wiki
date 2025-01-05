@@ -38,5 +38,5 @@ PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to c
 
 ![image](https://github.com/user-attachments/assets/2cc67364-5f77-40a0-bf1c-958bae7603f6)
 
-By default, tests tagged with `gemini` and `openai` are excluded when running `mvn test` from the command-line.
+By default, tests tagged with `gemini` and `openai` are excluded when running `mvn test` from the command-line. (Working on ways to run groups individually from the command-line but for no swap out the `<excludedGroups>` portion of the `maven-surefire-plugin` in the promptkt pom file.)
 
