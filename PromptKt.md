@@ -11,6 +11,18 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 # Command-Line Utilities
 
+## `DocumentQaScript`
+
+`tri.promptfx.docs.DocumentQaScript` (in the PromptFx package) allows asking command-line questions of document sets:
+```
+Required arguments:
+  --folder=<folder>
+  --question=<question>
+Optional arguments:
+  --completion-model=<modelId> (optional)
+  --embedding-model=<modelId> (optional)
+```
+
 ## `DocumentChunker`
 
 `tri.ai.cli.DocumentChunker` manages document processing without embeddings, using a command-line script, with the following arguments:
