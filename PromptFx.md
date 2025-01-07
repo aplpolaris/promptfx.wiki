@@ -16,7 +16,7 @@ Example: `java -jar promptfx-xxx.jar tri.promptfx.docs.DocumentQaScript --folder
 
 The folder is resolved as it is in the PromptFx UI, where it is managed as an application preference. (In other words, the last directory used in PromptFx will be used as the parent directory for questions.) If not specified, the completion model and embedding model will default to the default setting in the PromptFx UI.
 
-+++ Sample PowerShell Script for Generating a Set of Answers
+### Sample PowerShell Script for Generating a Set of Answers
 
 Here is a sample PowerShell script that can be used to generate answers for a set of questions. This would require an API key file in the same directory, and look for a different question in each line of `questions.txt`, generating results saved in `output.txt`.
 ```ps1
