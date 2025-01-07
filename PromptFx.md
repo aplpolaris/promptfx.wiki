@@ -47,8 +47,7 @@ $questions = Get-Content $questionsFile
 foreach ($question in $questions) {
     # Construct the command
     $command = "java -cp $jarFilePath tri.promptfx.docs.DocumentQaScript --folder=$folderPath --question=```\```"$question```\```""
-	Write-Host $question
-	Write-Host $command
+    Write-Host $question
     
     # Execute the command and capture the output
     $output = Invoke-Expression $command
