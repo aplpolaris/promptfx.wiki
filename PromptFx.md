@@ -2,7 +2,7 @@
 
 ## Configuring Views at Runtime
 
-Some PromptFx views can be configured at runtime, using the files `views.yaml`, `prompts.yaml`, and `modes.yaml`. Versions of these are included in the codebase, but can be overridden at runtime by including them within the `config\` folder.
+PromptFx views can be configured entirely at runtime, if they are limited to a single prompt with text input and output. To do this, modify the files `views.yaml`, `prompts.yaml`, and `modes.yaml` in the runtime `config\` folder. (Versions of these yaml files are also included in the codebase, but the runtime versions will add to and/or replace the default configurations.)
 
 For example, let's say we want to build a view around a prompt for extracting dates. Add the following to `prompts.yaml`:
 ```yaml
