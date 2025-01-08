@@ -1,5 +1,52 @@
 # Command-Line Utilities
 
+## Configuring Views at Runtime
+
+Some PromptFx views can be configured at runtime, using the files `views.yaml`, `prompts.yaml`, and `modes.yaml`. Versions of these are included in the codebase, but can be overridden at runtime by including them within the `config\` folder.
+
+For example, let's say we want to build a view around a prompt for extracting dates. Add the following to `prompts.yaml`:
+```yaml
+date-extraction: |
+  Extract a list of dates from the following text, and format as {{DATE_FORMAT}}.
+  '''
+  {{{input}}}
+  '''
+```
+
+Here is how to add a simple view to extract a list of dates from input text. Add the following to `views.yaml`. Note that the `id` under `promptConfig` should match the key used in the prompts file.
+```yaml
+date-extraction:
+  category: Text
+  title: Date Extraction
+  description: Extract all dates from input text and provide as a list.
+  modeOptions:
+    - id: date-formats
+      templateId: DATE_FORMAT
+      label: Date Format
+  promptConfig:
+    id: date-extraction
+  isShowModelParameters: false
+  isShowMultipleResponseOption: false
+```
+For each option listed under `modeOptions`, add a corresponding entry to `modes.yaml` to provide the list of options for users to pick from for dates (they will also be able to edit the option in the UI at runtime). Here the value can be a list, or a map of key-value pairs (second example below). The key must match the `id` under `modeOptions`.
+```yaml
+date-formats:
+  - ISO8601 Date
+  - MMM dd, yyyy
+  - yyyy/MM/dd
+  - the 12th of February
+
+date-formats-as-map:
+  "ISO8601": ISO8601 Date
+  "Standard": MMM dd, yyyy
+  "Year First": yyyy/MM/dd
+  "Long form": the 12th of February
+```
+
+Running PromptFx with this configuration, the following view is added under the `Text` tab:
+
+![image](https://github.com/user-attachments/assets/338c6cc3-be10-4fa5-a688-9c012f82970e)
+
 ## `DocumentQaScript`
 
 `tri.promptfx.docs.DocumentQaScript` (in the PromptFx package) allows asking command-line questions of document sets:
