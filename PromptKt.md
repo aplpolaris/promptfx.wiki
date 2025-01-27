@@ -11,6 +11,28 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 # Command-Line Utilities
 
+## `DocumentQaCliKt` (new in 0.10.0)
+
+This utility uses [Clikt](https://ajalt.github.io/clikt/) with multiple command options:
+
+```
+Usage: document-qa [<options>] <command> [<args>]...
+
+Options:
+  --root=<path>              Root path containing folders.
+  --folder=<text>            Initial folder containing documents to search.
+  --completion-model=<text>  Completion model to use.
+  --embedding-model=<text>   Embedding model to use.
+  -h, --help                 Show this message and exit
+
+Commands:
+  chat      Ask questions and switch between folders until done
+  question  Ask a single question
+```
+
+Sample usage: `java -jar XX tri.ai.cli.DocumentQaCliKt --root=C:\data\chatgpt chat`
+
+
 ## `DocumentChunker`
 
 `tri.ai.cli.DocumentChunker` manages document processing without embeddings, using a command-line script, with the following arguments:
