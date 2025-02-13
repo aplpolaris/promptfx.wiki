@@ -13,12 +13,12 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 Command-line utilities in PromptFx use [Clikt](https://ajalt.github.io/clikt/).
 
-## Document Utilities: `DocumentQaCli`
+## Document Utilities
 
-`tri.ai.cli.DocumentQaCli.kt` provides a number of utilities for working with documents, including document scraping, chunking, embedding vectors, and document Q&A. These are enabled as separate "commands" with the same root executable.
+`tri.ai.cli.DocumentCli.kt` provides a number of utilities for working with documents, including document scraping, chunking, embedding vectors, and document Q&A. These are enabled as separate "commands" with the same root executable.
 
 ```
-Usage: document-qa [<options>] <command> [<args>]...
+Usage: document [<options>] <command> [<args>]...
 
 Options:
   --root=<path>       Root path containing folders or documents
@@ -31,20 +31,24 @@ Commands:
   chat        Ask questions and switch between folders until done
   chunk       Chunk documents into smaller pieces
   embeddings  Generate/update local embeddings file for a given folder
-  question    Ask a single question
+  qa          Ask a single question
 ```
 
 ### Document Chunking
 
-`tri.ai.cli.DocumentChunker` manages document processing without embeddings, using a command-line script, with the following arguments:
+The document **chunk** command generates chunks from documents, with the following arguments:
+
 ```
-Arguments expected:
-  <root folder> <options>
+Usage: document chunk [<options>]
+
+  Chunk documents into smaller pieces
+
 Options:
-  --reindex-all
-  --reindex-new (default)
-  --max-chunk-size=<size> (default 1000)
-  --index-file=<file> (default docs.json)
+  --reindex-all           Reindex all documents in the folder
+  --reindex-new           Reindex new documents in the folder (default)
+  --max-chunk-size=<int>  Maximum chunk size for embeddings
+  --index-file=<text>     Index file name for the documents
+  -h, --help              Show this message and exit
 ```
 
 The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, and will preprocess documents, extracting plaintext, before breaking them up into chunks. The chunk information is saved in the target file, with the following schema:
@@ -78,15 +82,20 @@ In the future, we plan to add parameters to specify:
 
 ### Document Embeddings
 
-`tri.ai.cli.DocumentEmbeddings` is similar to `DocumentChunker`, but also calculates embedding vectors for chunks. It executes using a command-line script with the following arguments:
+The document **embeddings** command generates chunks *and* embeddings from documents, with the following arguments:
+
 ```
-  Arguments expected:
-    <root folder> <options>
-  Options:
-    --reindex-all
-    --reindex-new (default)
-    --max-chunk-size=<size> (default 1000)
+Usage: document embeddings [<options>]
+
+  Generate/update local embeddings file for a given folder
+
+Options:
+  --reindex-all           Reindex all documents in the folder
+  --reindex-new           Reindex new documents in the folder (default)
+  --max-chunk-size=<int>  Maximum chunk size for embeddings
+  -h, --help              Show this message and exit
 ```
+
 The document chunker works as described above. This runnable also calculates embedding vectors using the default embedding model, saving the result to `embeddings2.json` in the same folder. Embeddings are associated with chunk metadata as shown here:
 ```json
     "chunks" : [ {
