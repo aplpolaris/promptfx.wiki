@@ -102,12 +102,12 @@ The document chunker works as described above. This runnable also calculates emb
   "version" : "1.0",
   "metadata" : {
     "id" : "test3",
-    "path" : "file:/C:/data/chatgpt/test3/"
+    "path" : "file:/D:/path-to-file/"
   },
   "docs" : [ {
     "metadata" : {
-      "id" : "file:/C:/data/chatgpt/test3/2302.13971.pdf",
-      "path" : "file:/C:/data/chatgpt/test3/2302.13971.pdf"
+      "id" : "file:/D:/path-to-file/file.txt",
+      "path" : "file:/D:/path-to-file/file.txt"
     },
     "chunks" : [ {
       "first" : 0,
