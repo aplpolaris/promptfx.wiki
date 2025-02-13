@@ -11,6 +11,8 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 # Command-Line Utilities
 
+**NOTE: CLI utilities are undergoing significant change with versions 0.10.0+.**
+
 Command-line utilities in PromptFx use [Clikt](https://ajalt.github.io/clikt/).
 
 ## Document Utilities
@@ -243,9 +245,9 @@ Here is a sample output with the `--database` flag:
 
 # Command-Line Chat (Experimental)
 
-## `SimpleChatCli`
+**NOTE: CLI chat utilities are undergoing significant change with versions 0.10.0+.**
 
-**Prior to release 0.0.10, this was called `OpenAiSimpleChat` and was not configurable.**
+## `SimpleChatCli`
 
 `tri.ai.cli.SimpleChatCli` is a simple command-line chat using one of the registered models and a configurable history size.
 
@@ -260,8 +262,6 @@ Options:
 ```
 
 ## `MemoryChatCli`
-
-**Prior to release 0.0.10, this was called `OpenAiMemoryChat` and was not configurable.**
 
 `tri.ai.cli.MemoryChatCli` is an experimental chat where chat history is saved along with embedding vectors and periodic conversation summaries. These embeddings are used to find relevant topics within a long-running conversation, allowing the model to speak to parts of the conversation that happened much earlier, or even within a different session. The conversation, including user input, responses, and conversation summaries, is saved to `memory.json`, and this history is loaded back into memory during the next chat.
 
