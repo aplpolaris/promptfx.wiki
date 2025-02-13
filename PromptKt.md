@@ -118,23 +118,29 @@ Currently, this uses OpenAI's API embedding model. In the future, we plan to add
 ### Document Q&A
 
 ```
-Usage: document-qa [<options>] <command> [<args>]...
+Usage: document qa [<options>] <question>
+
+  Ask a single question
 
 Options:
-  --root=<path>              Root path containing folders.
-  --folder=<text>            Initial folder containing documents to search.
-  --completion-model=<text>  Completion model to use.
-  --embedding-model=<text>   Embedding model to use.
-  -h, --help                 Show this message and exit
+  -h, --help  Show this message and exit
 
-Commands:
-  chat      Ask questions and switch between folders until done
-  question  Ask a single question
+Arguments:
+  <question>  Question to ask about the documents.
 ```
 
 Sample usage: `java -jar XX tri.ai.cli.DocumentQaCliKt --root=C:\data\chatgpt chat`
 
 ### Document Chat
+
+```
+Usage: document chat [<options>]
+
+  Ask questions and switch between folders until done
+
+Options:
+  -h, --help  Show this message and exit
+```
 
 ## `PromptBatchRunner`
 
