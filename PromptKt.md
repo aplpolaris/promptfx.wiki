@@ -98,15 +98,28 @@ Options:
 
 The document chunker works as described above. This runnable also calculates embedding vectors using the default embedding model, saving the result to `embeddings2.json` in the same folder. Embeddings are associated with chunk metadata as shown here:
 ```json
+{
+  "version" : "1.0",
+  "metadata" : {
+    "id" : "test3",
+    "path" : "file:/C:/data/chatgpt/test3/"
+  },
+  "docs" : [ {
+    "metadata" : {
+      "id" : "file:/C:/data/chatgpt/test3/2302.13971.pdf",
+      "path" : "file:/C:/data/chatgpt/test3/2302.13971.pdf"
+    },
     "chunks" : [ {
       "first" : 0,
-      "last" : 919,
+      "last" : 956,
       "attributes" : {
         "embeddings" : {
           "text-embedding-ada-002" : [ 0.0, 0.1 ]
         }
       }
     } ]
+  } ]
+}
 ```
 This file overwrites the default file in [[Documents]] views, and can be loaded into the `Text Manager` view as described in [[Tools]].
 
