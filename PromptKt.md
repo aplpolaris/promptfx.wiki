@@ -107,12 +107,18 @@ Currently, this uses OpenAI's API embedding model. In the future, we plan to add
 
 ## `PromptBatchRunner`
 
-`tri.ai.cli.PromptBatchRunner` is designed to execute a batch series of prompts and compile the results in an output file. It executes using a command-line script with the following arguments:
+`tri.ai.cli.PromptBatchRunner` is designed to execute a batch series of prompts and compile the results in an output file.
+
 ```
-  Arguments expected:
-    <input file> <output file> <options>
-  Options:
-    --database
+Usage: prompt-batch [<options>] <inputfile> <outputfile>
+
+Options:
+  --database  Output as database format
+  -h, --help  Show this message and exit
+
+Arguments:
+  <inputfile>   input file
+  <outputfile>  output file
 ```
 
 Input/output files should be either `.json`, `.yaml`, or `.yml` files. Input files correspond to the object defined in `tri.ai.prompt.trace.batch.AiPromptBatchCyclic.kt`. Here is a sample input file:
