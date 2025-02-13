@@ -133,12 +133,14 @@ The output file will include a unique trace for each prompt execution. The trace
 
 # Command-Line Chat (Experimental)
 
-## `OpenAiSimpleChat`
+## `SimpleChatCli`
 
-`tri.ai.cli.OpenAiSimpleChat` is a simple command-line chat using one of the registered models and a configurable history size.
+**Prior to release 0.0.10, this was called `OpenAiSimpleChat` and was not configurable.**
+
+`tri.ai.cli.SimpleChatCli` is a simple command-line chat using one of the registered models and a configurable history size.
 
 ```
-Usage: openai-chat [<options>]
+Usage: chat-simple [<options>]
 
 Options:
   --model=<text>       Chat model or LLM to use (default gpt-3.5-turbo)
@@ -147,12 +149,14 @@ Options:
   -h, --help           Show this message and exit
 ```
 
-## `OpenAiMemoryChat`
+## `MemoryChatCli`
 
-`tri.ai.cli.OpenAiMemoryChat` is an experimental chat where chat history is saved along with embedding vectors and periodic conversation summaries. These embeddings are used to find relevant topics within a long-running conversation, allowing the model to speak to parts of the conversation that happened much earlier, or even within a different session. The conversation, including user input, responses, and conversation summaries, is saved to `memory.json`, and this history is loaded back into memory during the next chat.
+**Prior to release 0.0.10, this was called `OpenAiMemoryChat` and was not configurable.**
+
+`tri.ai.cli.MemoryChatCli` is an experimental chat where chat history is saved along with embedding vectors and periodic conversation summaries. These embeddings are used to find relevant topics within a long-running conversation, allowing the model to speak to parts of the conversation that happened much earlier, or even within a different session. The conversation, including user input, responses, and conversation summaries, is saved to `memory.json`, and this history is loaded back into memory during the next chat.
 
 ```
-Usage: openai-chat-memory [<options>]
+Usage: chat-memory [<options>]
 
 Options:
   --model=<text>      Chat model or LLM to use (default gpt-3.5-turbo)
