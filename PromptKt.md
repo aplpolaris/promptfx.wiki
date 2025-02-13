@@ -129,13 +129,68 @@ Input/output files should be either `.json`, `.yaml`, or `.yml` files. Input fil
   "model" : "gpt-3.5-turbo",
   "prompt" : [ "Give me a friendly saying in {{language}}." ],
   "promptParams" : {
-    "language" : [ "French", "German", "Japanese", "Spanish" ]
+    "language" : [ "French", "German", "Japanese" ]
   },
-  "runs" : 12
+  "runs" : 6
 }
 ```
 
 The output file will include a unique trace for each prompt execution. The trace includes information about the prompt, the model, the result, and execution details. If the `database` flag is set, these will be divided into different tables, resulting in a much smaller file size. Otherwise, the result will be a list of prompt trace objects, with potentially a lot of duplicated information (such as model configuration).
+
+Here is a sample output:
+```json
+[ {
+  "prompt" : {
+    "prompt" : "Give me a friendly saying in {{language}}.",
+    "promptParams" : {
+      "language" : "French"
+    }
+  },
+  "model" : {
+    "modelId" : "gpt-3.5-turbo"
+  },
+  "exec" : {
+    "queryTokens" : 15,
+    "responseTokens" : 17,
+    "responseTimeMillis" : 741
+  },
+  "output" : {
+    "outputs" : [ "\"Bon courage et bonne journée!\" (Good luck and have a great day!)" ]
+  },
+  "uuid" : "6f917b13-8b7e-465e-9f47-6cbfeeb51f52"
+}, ...
+]
+```
+
+Here is a sample output with the `--database` flag:
+```json
+{
+  "traces" : [ {
+    "uuid" : "75dc67db-f1f7-402e-b729-ea6b3ad8f795",
+    "promptIndex" : 0,
+    "modelIndex" : 0,
+    "execIndex" : 0,
+    "outputIndex" : 0
+  }, ... ],
+  "prompts" : [ {
+    "prompt" : "Give me a friendly saying in {{language}}.",
+    "promptParams" : {
+      "language" : "French"
+    }
+  }, ... ],
+  "models" : [ {
+    "modelId" : "gpt-3.5-turbo"
+  } ],
+  "execs" : [ {
+    "queryTokens" : 15,
+    "responseTokens" : 11,
+    "responseTimeMillis" : 534
+  }, ... ],
+  "outputs" : [ {
+    "outputs" : [ "\"Bonne journée ! - Have a nice day!\"" ]
+  }, ... ]
+}
+```
 
 # Command-Line Chat (Experimental)
 
