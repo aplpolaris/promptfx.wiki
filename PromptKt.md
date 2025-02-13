@@ -17,6 +17,23 @@ Command-line utilities in PromptFx use [Clikt](https://ajalt.github.io/clikt/).
 
 `tri.ai.cli.DocumentQaCli.kt` provides a number of utilities for working with documents, including document scraping, chunking, embedding vectors, and document Q&A. These are enabled as separate "commands" with the same root executable.
 
+```
+Usage: document-qa [<options>] <command> [<args>]...
+
+Options:
+  --root=<path>       Root path containing folders or documents
+  --folder=<text>     Folder containing documents (relative to root path)
+  --model=<text>      Chat/completion model to use.
+  --embedding=<text>  Embedding model to use.
+  -h, --help          Show this message and exit
+
+Commands:
+  chat        Ask questions and switch between folders until done
+  chunk       Chunk documents into smaller pieces
+  embeddings  Generate/update local embeddings file for a given folder
+  question    Ask a single question
+```
+
 ### Document Chunking
 
 `tri.ai.cli.DocumentChunker` manages document processing without embeddings, using a command-line script, with the following arguments:
