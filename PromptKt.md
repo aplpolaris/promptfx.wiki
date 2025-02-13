@@ -18,7 +18,7 @@ Command-line utilities in PromptFx use [Clikt](https://ajalt.github.io/clikt/).
 `tri.ai.cli.DocumentCli.kt` provides a number of utilities for working with documents, including document scraping, chunking, embedding vectors, and document Q&A. These are enabled as separate "commands" with the same root executable.
 
 ```
-Usage: document [<options>] <command> [<args>]...
+Usage: document [<options>] <command> [<args>]
 
 Options:
   --root=<path>       Root path containing folders or documents
@@ -36,10 +36,10 @@ Commands:
 
 ### Document Chunking
 
-The document **chunk** command generates chunks from documents, with the following arguments:
+The document **chunk** command generates chunks from documents, with the following arguments (where `options-doc` are the above document utilities options):
 
 ```
-Usage: document chunk [<options>]
+Usage: document [<options-doc>] chunk [<options>]
 
   Chunk documents into smaller pieces
 
@@ -51,7 +51,7 @@ Options:
   -h, --help              Show this message and exit
 ```
 
-The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, and will preprocess documents, extracting plaintext, before breaking them up into chunks. The chunk information is saved in the target file, with the following schema:
+The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, and will preprocess documents, extracting plaintext and metadata, and then break up the plaintext into chunks. The chunk information is saved in the index file, with the following schema:
 
 ```json
 {
@@ -61,7 +61,7 @@ The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, an
     "metadata" : {
       "id" : "file.txt",
       "title" : "file",
-      "date" : [ 2024, 4, 2 ],
+      "dateTime" : [ 2025, 2, 13, 15, 49, 34, 630000000 ],
       "path" : "file:/D:/path-to-file/file.txt",
       "relativePath" : "file.txt"
     },
@@ -82,10 +82,10 @@ In the future, we plan to add parameters to specify:
 
 ### Document Embeddings
 
-The document **embeddings** command generates chunks *and* embeddings from documents, with the following arguments:
+The document **embeddings** command generates chunks *and* embeddings from documents, with the following options (where `options-doc` are the above document utilities options):
 
 ```
-Usage: document embeddings [<options>]
+Usage: document [<options-doc>] embeddings [<options>]
 
   Generate/update local embeddings file for a given folder
 
@@ -195,8 +195,7 @@ Here is a sample output:
     "outputs" : [ "\"Bon courage et bonne journée!\" (Good luck and have a great day!)" ]
   },
   "uuid" : "6f917b13-8b7e-465e-9f47-6cbfeeb51f52"
-}, ...
-]
+} ]
 ```
 
 Here is a sample output with the `--database` flag:
@@ -208,13 +207,13 @@ Here is a sample output with the `--database` flag:
     "modelIndex" : 0,
     "execIndex" : 0,
     "outputIndex" : 0
-  }, ... ],
+  } ],
   "prompts" : [ {
     "prompt" : "Give me a friendly saying in {{language}}.",
     "promptParams" : {
       "language" : "French"
     }
-  }, ... ],
+  } ],
   "models" : [ {
     "modelId" : "gpt-3.5-turbo"
   } ],
@@ -222,10 +221,10 @@ Here is a sample output with the `--database` flag:
     "queryTokens" : 15,
     "responseTokens" : 11,
     "responseTimeMillis" : 534
-  }, ... ],
+  } ],
   "outputs" : [ {
     "outputs" : [ "\"Bonne journée ! - Have a nice day!\"" ]
-  }, ... ]
+  } ]
 }
 ```
 
