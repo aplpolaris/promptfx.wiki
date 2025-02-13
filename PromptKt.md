@@ -135,8 +135,28 @@ The output file will include a unique trace for each prompt execution. The trace
 
 ## `OpenAiSimpleChat`
 
-`tri.ai.cli.OpenAiSimpleChat` is a simple example of command-line chat with GPT 3.5 and a history limit of 10 messages. It cannot currently be configured, but could easily be copied and customized.
+`tri.ai.cli.OpenAiSimpleChat` is a simple command-line chat using one of the registered models and a configurable history size.
+
+```
+Usage: openai-chat [<options>]
+
+Options:
+  --model=<text>       Chat model or LLM to use (default gpt-3.5-turbo)
+  --historySize=<int>  Maximum chat history size (default 10)
+  --verbose            Verbose logging
+  -h, --help           Show this message and exit
+```
 
 ## `OpenAiMemoryChat`
 
-`tri.ai.cli.OpenAiMemoryChat` is an experimental chat with GPT 3.5 where chat history is saved along with embedding vectors and periodic conversation summaries. These embeddings are used to find relevant topics within a long-running conversation, allowing the model to speak to parts of the conversation that happened much earlier, or even within a different session. The conversation, including user input, responses, and conversation summaries, is saved to `memory.json`.
+`tri.ai.cli.OpenAiMemoryChat` is an experimental chat where chat history is saved along with embedding vectors and periodic conversation summaries. These embeddings are used to find relevant topics within a long-running conversation, allowing the model to speak to parts of the conversation that happened much earlier, or even within a different session. The conversation, including user input, responses, and conversation summaries, is saved to `memory.json`, and this history is loaded back into memory during the next chat.
+
+```
+Usage: openai-chat-memory [<options>]
+
+Options:
+  --model=<text>      Chat model or LLM to use (default gpt-3.5-turbo)
+  --embedding=<text>  Embedding model to use (default text-embedding-ada-002)
+  --verbose           Verbose logging
+  -h, --help          Show this message and exit
+```
