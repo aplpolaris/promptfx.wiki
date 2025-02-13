@@ -25,8 +25,8 @@ Usage: document [<options>] <command> [<args>]
 Options:
   --root=<path>       Root path containing folders or documents
   --folder=<text>     Folder containing documents (relative to root path)
-  --model=<text>      Chat/completion model to use.
-  --embedding=<text>  Embedding model to use.
+  --model=<text>      Chat/completion model to use (default gpt-3.5-turbo)
+  --embedding=<text>  Embedding model to use (default text-embedding-ada-002)
   -h, --help          Show this message and exit
 
 Commands:
@@ -38,7 +38,7 @@ Commands:
 
 ### Document Chunking
 
-The document **chunk** command generates chunks from documents, with the following arguments (where `options-doc` are the above document utilities options):
+The document `chunk` command generates chunks from documents, with the following arguments (where `options-doc` are the above document utilities options):
 
 ```
 Usage: document [<options-doc>] chunk [<options>]
@@ -84,7 +84,7 @@ In the future, we plan to add parameters to specify:
 
 ### Document Embeddings
 
-The document **embeddings** command generates chunks *and* embeddings from documents, with the following options (where `options-doc` are the above document utilities options):
+The document `embeddings` command generates chunks *and* embeddings from documents, with the following options (where `options-doc` are the above document utilities options):
 
 ```
 Usage: document [<options-doc>] embeddings [<options>]
@@ -125,12 +125,11 @@ The document chunker works as described above. This runnable also calculates emb
 ```
 This file overwrites the default file in [[Documents]] views, and can be loaded into the `Text Manager` view as described in [[Tools]].
 
-Currently, this uses OpenAI's API embedding model. In the future, we plan to add parameters to specify:
-- other embedding models
-- alternate embedding files
-- lower precision vectors
+You can use this to calculate embeddings for multiple models by running the script multiple times with different options for `--embedding`. Not that `--reindex-all` will reset the file.
 
 ### Document Q&A
+
+The document `qa` command will answer a question provided by a parameter. This will use the `embeddings2.json` file already in the path (or generate one if it does not already exist) and provide a response with citations using retrieval-augmented generation.
 
 ```
 Usage: document qa [<options>] <question>
@@ -144,9 +143,9 @@ Arguments:
   <question>  Question to ask about the documents.
 ```
 
-Sample usage: `java -jar XX tri.ai.cli.DocumentQaCliKt --root=C:\data\chatgpt chat`
-
 ### Document Chat
+
+The document `chat` command enables a command-line chat interface for asking questions of the current path/folder. The user can ask repeated questions until exiting, and optionally switch between folders if there are multiple subfolders relative to the top-level path.
 
 ```
 Usage: document chat [<options>]
@@ -156,6 +155,8 @@ Usage: document chat [<options>]
 Options:
   -h, --help  Show this message and exit
 ```
+
+Sample usage: `java -jar XX tri.ai.cli.DocumentCliKt --root=C:\data\chatgpt chat`
 
 ## `PromptBatchRunner`
 
