@@ -1,4 +1,4 @@
-# Command-Line Utilities
+# PromptFx Runtime Capabilities and Scripts
 
 ## Configuring Views at Runtime
 
@@ -48,6 +48,8 @@ Running PromptFx with this configuration, the following view is added under the 
 ![image](https://github.com/user-attachments/assets/338c6cc3-be10-4fa5-a688-9c012f82970e)
 
 ## `DocumentQaScript`
+
+NOTE: CLI utilities are undergoing significant change with versions 0.10.0+. The document Q&A scripting will be moved to [PromptKt](https://github.com/aplpolaris/promptfx/wiki/PromptKt#command-line-utilities).
 
 `tri.promptfx.docs.DocumentQaScript` (in the PromptFx package) allows asking command-line questions of document sets:
 ```
