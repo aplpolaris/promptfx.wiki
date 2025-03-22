@@ -153,6 +153,55 @@ Arguments:
   <question>  Question to ask about the documents.
 ```
 
+#### Sample PowerShell Script for Generating a Set of Answers
+
+Here is a sample PowerShell script that can be used to generate answers for a set of questions. This would require an API key file in the same directory, and look for a different question in each line of `questions.txt`, generating results saved in `output.txt`.
+```ps1
+# Print the current Java version
+$javaVersion = java -version 2>&1
+Write-Host "Current Java Version:"
+Write-Host $javaVersion
+
+# Define the root path to the collection of folders
+$rootPath = "C:\path-to-folder\my-research-papers"
+
+# Define the path to your jar file
+$jarFilePath = "C:\path-to-jar\promptfx-x.x.x-jar-with-dependencies.jar"
+
+# Define the file containing the list of questions
+$questionsFile = "questions.txt"
+
+# Define the output file to store the results
+$outputFile = "outputs.txt"
+
+# Clear the output file if it exists to start fresh
+Clear-Content $outputFile
+
+# Read the list of questions from the file
+$questions = Get-Content $questionsFile
+
+# Loop through each question
+foreach ($question in $questions) {
+    # Construct the command
+    Write-Host $question
+    $command = "java -cp $jarFilePath tri.ai.cli.DocumentCliRunner --root=$rootPath qa `"$question`""
+    Write-Host $command
+    
+    # Execute the command and capture the output
+    $output = Invoke-Expression $command
+    
+    # Append the question and the corresponding output to the output file
+    Add-Content $outputFile "`nQuestion: $question"
+    Add-Content $outputFile "Answer: $output"
+    Add-Content $outputFile "`n---`n"
+}
+
+Write-Host "Processing complete. Results saved in $outputFile."
+
+# Pause to allow the user to view the output before closing
+Read-Host -Prompt "Press Enter to exit"
+```
+
 ### Document Chat
 
 The document `chat` command enables a command-line chat interface for asking questions of the current path/folder. The user can ask repeated questions until exiting, and optionally switch between folders if there are multiple subfolders relative to the top-level path. (For this feature, the initial command-line parameters should specific both `root` and `folder`.) The user can use the command `bye` to exit.
