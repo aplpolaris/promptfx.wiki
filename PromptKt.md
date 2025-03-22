@@ -38,7 +38,10 @@ Commands:
   qa          Ask a single question
 ```
 
-Here is a sample command-line invocation (with a placeholder XX for the full jar file name): `java -jar XX tri.ai.cli.DocumentCliRunner --root=C:\\data\\chatgpt chat`.
+Here is a sample command-line invocation (with a placeholder XX for the full jar file name):
+```
+java -cp XX tri.ai.cli.DocumentCliRunner --root=C:\\data\\chatgpt chat
+```
 
 ### Document Chunking
 
@@ -165,7 +168,7 @@ Options:
 
 ## `PromptBatchRunner`
 
-`tri.ai.cli.PromptBatchRunner` is designed to execute a batch series of prompts and compile the results in an output file.
+`tri.ai.cli.PromptBatchRunnerKt` is designed to execute a batch series of prompts and compile the results in an output file.
 
 ```
 Usage: prompt-batch [<options>] <inputfile> <outputfile>
@@ -177,6 +180,11 @@ Options:
 Arguments:
   <inputfile>   input file
   <outputfile>  output file
+```
+
+Sample usage:
+```
+java -cp XX tri.ai.cli.PromptBatchRunnerKt
 ```
 
 Input/output files should be either `.json`, `.yaml`, or `.yml` files. Input files correspond to the object defined in `tri.ai.prompt.trace.batch.AiPromptBatchCyclic.kt`. Here is a sample input file:
@@ -251,11 +259,11 @@ Here is a sample output with the `--database` flag:
 
 # Command-Line Chat (Experimental)
 
-**NOTE: CLI chat utilities are undergoing significant change with versions 0.10.0+.**
+**NOTE: CLI utilities were changed significantly in versions 0.10.0+.**
 
 ## `SimpleChatCli`
 
-`tri.ai.cli.SimpleChatCli` is a simple command-line chat using one of the registered models and a configurable history size.
+`tri.ai.cli.SimpleChatCliKt` is a simple command-line chat using one of the registered models and a configurable history size.
 
 ```
 Usage: chat-simple [<options>]
@@ -267,9 +275,14 @@ Options:
   -h, --help           Show this message and exit
 ```
 
+Sample usage:
+```
+java -cp XX tri.ai.cli.SimpleChatCliKt
+```
+
 ## `MemoryChatCli`
 
-`tri.ai.cli.MemoryChatCli` is an experimental chat where chat history is saved along with embedding vectors and periodic conversation summaries. These embeddings are used to find relevant topics within a long-running conversation, allowing the model to speak to parts of the conversation that happened much earlier, or even within a different session. The conversation, including user input, responses, and conversation summaries, is saved to `memory.json`, and this history is loaded back into memory during the next chat.
+`tri.ai.cli.MemoryChatCliKt` is an experimental chat where chat history is saved along with embedding vectors and periodic conversation summaries. These embeddings are used to find relevant topics within a long-running conversation, allowing the model to speak to parts of the conversation that happened much earlier, or even within a different session. The conversation, including user input, responses, and conversation summaries, is saved to `memory.json`, and this history is loaded back into memory during the next chat.
 
 ```
 Usage: chat-memory [<options>]
@@ -279,4 +292,9 @@ Options:
   --embedding=<text>  Embedding model to use (default text-embedding-ada-002)
   --verbose           Verbose logging
   -h, --help          Show this message and exit
+```
+Sample usage:
+
+```
+java -cp XX tri.ai.cli.MemoryChatCliKt
 ```
