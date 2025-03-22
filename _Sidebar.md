@@ -15,7 +15,7 @@
   * [[PromptKt Task Pipeline]]
   * [[PromptKt Tool Chain]]
 * [[PromptFx]]
-  * [PromptFx Command-Line Tools](https://github.com/aplpolaris/promptfx/wiki/PromptFx#command-line-utilities)
+  * [PromptFx Runtime Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime)
 * [[Plugins]]
   * [PromptKt Model Plugins](https://github.com/aplpolaris/promptfx/wiki/Plugins#promptkt-model-plugins)
   * [PromptFx UI Plugins](https://github.com/aplpolaris/promptfx/wiki/Plugins#promptfx-ui-plugins)
