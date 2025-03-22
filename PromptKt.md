@@ -11,13 +11,13 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 # Command-Line Utilities
 
-**NOTE: CLI utilities are undergoing significant change with versions 0.10.0+.**
+**NOTE: CLI utilities were changed significantly in versions 0.10.0+.**
 
 Command-line utilities in PromptFx use [Clikt](https://ajalt.github.io/clikt/).
 
 ## Document Utilities
 
-`tri.ai.cli.DocumentCli.kt` provides a number of utilities for working with documents, including document scraping, chunking, embedding vectors, and document Q&A. These are enabled as separate "commands" with the same root executable.
+`tri.ai.cli.DocumentCliRunner.kt` provides a number of utilities for working with documents, including document scraping, chunking, embedding vectors, and document Q&A. These are enabled as separate "commands" with the same root executable.
 
 ```
 Usage: document [<options>] <command> [<args>]
@@ -27,6 +27,8 @@ Options:
   --folder=<text>     Folder containing documents (relative to root path)
   --model=<text>      Chat/completion model to use (default gpt-3.5-turbo)
   --embedding=<text>  Embedding model to use (default text-embedding-ada-002)
+  --temp=<float>      Temperature for completion (default 0.5)
+  --max-tokens=<int>  Maximum tokens for completion (default 2000)
   -h, --help          Show this message and exit
 
 Commands:
@@ -35,6 +37,8 @@ Commands:
   embeddings  Generate/update local embeddings file for a given folder
   qa          Ask a single question
 ```
+
+Here is a sample command-line invocation (with a placeholder XX for the full jar file name): `java -jar XX tri.ai.cli.DocumentCliRunner --root=C:\\data\\chatgpt chat`.
 
 ### Document Chunking
 
@@ -48,8 +52,9 @@ Usage: document [<options-doc>] chunk [<options>]
 Options:
   --reindex-all           Reindex all documents in the folder
   --reindex-new           Reindex new documents in the folder (default)
-  --max-chunk-size=<int>  Maximum chunk size for embeddings
-  --index-file=<text>     Index file name for the documents
+  --max-chunk-size=<int>  Maximum chunk size (# of characters) for embeddings
+                          (default 1000)
+  --index-file=<text>     Index file name for the documents (default docs.json)
   -h, --help              Show this message and exit
 ```
 
@@ -74,12 +79,13 @@ The document chunker supports extensions `.pdf`, `.docx`, `.doc`, and `.txt`, an
   } ]
 }
 ```
-This file can be loaded into the `Text Manager` view as described in [[Tools]].
+This file can be loaded into the `Text Manager` view as described in [[Documents]].
 
 In the future, we plan to add parameters to specify:
 - option to include chunk text in JSON output
 - alternate chunking strategies
 - hierarchical and/or multiple simultaneous chunking strategies
+- overlapping chunking strategies
 - automatic embedding calculations
 
 ### Document Embeddings
@@ -94,11 +100,12 @@ Usage: document [<options-doc>] embeddings [<options>]
 Options:
   --reindex-all           Reindex all documents in the folder
   --reindex-new           Reindex new documents in the folder (default)
-  --max-chunk-size=<int>  Maximum chunk size for embeddings
+  --max-chunk-size=<int>  Maximum chunk size (# of characters) for embeddings
+                          (default 1000)
   -h, --help              Show this message and exit
 ```
 
-The document chunker works as described above. This runnable also calculates embedding vectors using the default embedding model, saving the result to `embeddings2.json` in the same folder. Embeddings are associated with chunk metadata as shown here:
+The document chunker works as described above. This runnable also calculates embedding vectors using the specified embedding model, saving the result to `embeddings2.json` in the same folder. Embeddings are associated with chunk metadata as shown here:
 ```json
 {
   "version" : "1.0",
@@ -123,13 +130,13 @@ The document chunker works as described above. This runnable also calculates emb
   } ]
 }
 ```
-This file overwrites the default file in [[Documents]] views, and can be loaded into the `Text Manager` view as described in [[Tools]].
+This file overwrites the default file used in [[Documents]] views, and can be loaded into the `Text Manager` view as described in [[Documents]].
 
-You can use this to calculate embeddings for multiple models by running the script multiple times with different options for `--embedding`. Not that `--reindex-all` will reset the file.
+You can use this to calculate embeddings for multiple models by running the script multiple times with different options for `--embedding`. Note that `--reindex-all` will reset the file.
 
 ### Document Q&A
 
-The document `qa` command will answer a question provided by a parameter. This will use the `embeddings2.json` file already in the path (or generate one if it does not already exist) and provide a response with citations using retrieval-augmented generation.
+The document `qa` command will answer a question provided by a parameter. This will use the `embeddings2.json` file already in the path (or generate one if it does not already exist) and provide a response with citations using retrieval-augmented generation. The question should be surrounded in quotes if it includes spaces.
 
 ```
 Usage: document qa [<options>] <question>
@@ -145,7 +152,7 @@ Arguments:
 
 ### Document Chat
 
-The document `chat` command enables a command-line chat interface for asking questions of the current path/folder. The user can ask repeated questions until exiting, and optionally switch between folders if there are multiple subfolders relative to the top-level path.
+The document `chat` command enables a command-line chat interface for asking questions of the current path/folder. The user can ask repeated questions until exiting, and optionally switch between folders if there are multiple subfolders relative to the top-level path. (For this feature, the initial command-line parameters should specific both `root` and `folder`.) The user can use the command `bye` to exit.
 
 ```
 Usage: document chat [<options>]
@@ -155,8 +162,6 @@ Usage: document chat [<options>]
 Options:
   -h, --help  Show this message and exit
 ```
-
-Sample usage: `java -jar XX tri.ai.cli.DocumentCliKt --root=C:\data\chatgpt chat`
 
 ## `PromptBatchRunner`
 
