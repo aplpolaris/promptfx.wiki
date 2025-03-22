@@ -32,10 +32,10 @@ Options:
   -h, --help          Show this message and exit
 
 Commands:
-  chat        Ask questions and switch between folders until done
   chunk       Chunk documents into smaller pieces
   embeddings  Generate/update local embeddings file for a given folder
   qa          Ask a single question
+  chat        Ask questions and switch between folders until done
 ```
 
 Here is a sample command-line invocation (with a placeholder XX for the full jar file name):
