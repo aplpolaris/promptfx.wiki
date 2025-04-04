@@ -1,5 +1,3 @@
-# Purpose
-
 PromptFx is designed to help you (i) rapidly create and test prompts and other generative AI tools, and (ii) use generative AI for basic local applications such as PDF document Q&A, translation, and more.
 
 ## Installing and Running PromptFx
