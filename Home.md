@@ -15,7 +15,7 @@ PromptFx is designed to help you (i) rapidly create and test prompts and other g
 
 > You’ll need Java 17+ installed unless you’re using a bundled version (coming soon).
 
-See `README.md` in the unzipped folder for additional instructions.
+See `README.md` in the unzipped folder for additional instructions, and [UI Overview](https://github.com/aplpolaris/promptfx/wiki/UI-Overview) for a guide to features and functionality.
 
 ## Developer Notes
 
