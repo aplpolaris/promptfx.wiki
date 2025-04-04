@@ -2,12 +2,6 @@
 
 PromptFx is designed to help you (i) rapidly create and test prompts and other generative AI tools, and (ii) use generative AI for basic local applications such as PDF document Q&A, translation, and more.
 
-# UI Documentation
-
-See [[UI Overview]].
-
-# Troubleshooting
-
 ## Installing and Running PromptFx
 
 1. **Download a release** from the [📦 Releases page](https://github.com/aplpolaris/promptfx/releases).
@@ -23,7 +17,9 @@ See [[UI Overview]].
 
 > You’ll need Java 17+ installed unless you’re using a bundled version (coming soon).
 
-## Building PromptFx
+## Developer Notes
+
+### Building PromptFx
 
 PromptFx uses the [Java](https://www.oracle.com/corporate/features/understanding-java-9-modules.html) [module system](https://www.baeldung.com/java-9-modularity), which has some advantages but can complicate the build process. Some common issues and fixes are described below.
 
@@ -43,7 +39,7 @@ When running tests within IntelliJ, you may need to add an `--add-reads kotlin.s
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/ad38cf1b-f68b-403f-9efe-550457cb40b2)
 
-## Running Tests
+### Running Tests
 
 PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to customize test execution. In IntelliJ, you can selectively execute integration tests using the `Tags` configuration option in the `Run/Debug Configurations` dialog:
 
@@ -51,9 +47,9 @@ PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to c
 
 By default, tests tagged with `gemini` and `openai` are excluded when running `mvn test` from the command-line. (Working on ways to run groups individually from the command-line but for no swap out the `<excludedGroups>` portion of the `maven-surefire-plugin` in the promptkt pom file.)
 
-## PromptFx Distribution Files
+### PromptFx Distributions
 
-The distribution project (`promptfx-distribution`) builds distribution zips for PromptFX using Gradle.
+The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
 
 To build locally:
 
