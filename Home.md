@@ -10,7 +10,18 @@ See [[UI Overview]].
 
 ## Installing and Running PromptFx
 
-(tbd)
+1. **Download a release** from the [📦 Releases page](https://github.com/aplpolaris/promptfx/releases).
+2. **Extract the ZIP** for your platform:
+    - `promptfx-<version>-windows.zip`
+    - `promptfx-<version>-macos.zip`
+    - `promptfx-<version>-linux.zip`
+
+3. **Run the launcher script**:
+    - **Windows**: Double-click `run-windows.bat`
+    - **macOS**: Right-click `run-macos.command` → Open (you may need to approve it in Security & Privacy)
+    - **Linux**: Run `./run-linux.sh` in the terminal (you may need to `chmod +x` first)
+
+> You’ll need Java 17+ installed unless you’re using a bundled version (coming soon).
 
 ## Building PromptFx
 
@@ -40,3 +51,16 @@ PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to c
 
 By default, tests tagged with `gemini` and `openai` are excluded when running `mvn test` from the command-line. (Working on ways to run groups individually from the command-line but for no swap out the `<excludedGroups>` portion of the `maven-surefire-plugin` in the promptkt pom file.)
 
+## PromptFx Distribution Files
+
+## 🛠️ Developer Notes
+
+The distribution project (`promptfx-distribution`) builds distribution zips for PromptFX using Gradle.
+
+To build locally:
+
+```bash
+git clone https://github.com/googlecode/blaisemath.git
+cd promptfx-distribution
+./gradlew zipAll
+```
