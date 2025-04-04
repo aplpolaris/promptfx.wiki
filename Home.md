@@ -53,8 +53,6 @@ By default, tests tagged with `gemini` and `openai` are excluded when running `m
 
 ## PromptFx Distribution Files
 
-## 🛠️ Developer Notes
-
 The distribution project (`promptfx-distribution`) builds distribution zips for PromptFX using Gradle.
 
 To build locally:
