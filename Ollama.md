@@ -3,7 +3,7 @@
 With versions 0.11.0 and later, you can configure OpenAI compatible API endpoints at runtime, allowing PromptFx to be used with [Ollama](https://ollama.com/) and other APIs.
 
 These APIs are configured in `openai-api-config.yaml`, which should be placed in the `config\` directory. Here is a sample configuration:
-```
+```yaml
 # Library of OpenAI API compatible endpoints
 ---
 endpoints:
