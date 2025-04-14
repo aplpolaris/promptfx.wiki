@@ -184,7 +184,7 @@ $questions = Get-Content $questionsFile
 foreach ($question in $questions) {
     # Construct the command
     Write-Host $question
-    $command = "java -cp $jarFilePath tri.ai.cli.DocumentCliRunner --root=$rootPath qa `"$question`""
+    $command = "java -cp `"$jarFilePath`" tri.ai.cli.DocumentCliRunner --root=$rootPath qa `"$question`""
     Write-Host $command
     
     # Execute the command and capture the output
