@@ -1,3 +1,5 @@
+> THIS IS A DRAFT PAGE FOR AN UPCOMING FEATURE.
+
 # Using PromptFx with Ollama
 
 With versions 0.11.0 and later, you can configure OpenAI compatible API endpoints at runtime, allowing PromptFx to be used with [Ollama](https://ollama.com/) and other APIs.
