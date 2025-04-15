@@ -21,8 +21,9 @@ endpoints:
 
 For example, here's the Ollama setup for an LLM and embedding model:
 ```bash
-ollama pull llama3.3
+ollama pull llama3.1
 ollama pull nomic-embed-text
+ollama serve
 ```
 
 Here's the associated configuration in `openai-api-config.yaml`:
@@ -30,7 +31,8 @@ Here's the associated configuration in `openai-api-config.yaml`:
 endpoints:
   - source: Ollama
     settings:
-      baseUrl: https://localhost:
+      baseUrl: "http://localhost:11434/v1/"
+      logLevel: None
       timeoutSeconds: 60
     modelFileName: ollama-models.yaml
 ```
@@ -40,8 +42,8 @@ Here's the model file in `ollama-models.yaml`:
 # Library of Ollama Models
 ---
 audio: [ ]
-chat: [ llama3.3 ]
-completion: [ llama3.3 ]
+chat: [ llama3.1 ]
+completion: [ ]
 embeddings: [ nomic-embed-text ]
 moderation: [ ]
 multimodal: [ ]
