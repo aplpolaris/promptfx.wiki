@@ -51,3 +51,5 @@ tts: [ ]
 image_generator: [ ]
 vision_language: [ ]
 ```
+
+Once configured properly, the models will appear as options within the UI. In addition, all models downloaded with Ollama will be shown in the `Models` tab.
