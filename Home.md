@@ -66,3 +66,5 @@ git clone https://github.com/googlecode/blaisemath.git
 cd promptfx-distribution
 ./gradlew zipAll
 ```
+
+> Still working on how to deploy multiple platform jars to mvn central.
