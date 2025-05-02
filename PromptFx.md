@@ -1,5 +1,37 @@
 # PromptFx Runtime Capabilities and Scripts
 
+## Ollama Configuration
+
+In versions 0.11.0+, you can configure PromptFx to use locally installed Ollama models. Update `config\openai-api-config.yaml` as follows:
+
+```yaml
+# Library of OpenAI API compatible endpoints
+---
+endpoints: 
+  - source: Ollama
+    settings:
+      baseUrl: "http://localhost:11434/v1/"
+      logLevel: None
+      timeoutSeconds: 120
+    modelFileName: ollama-models.yaml
+```
+
+You'll also need to indicate your local model names in `config/ollama-models.yaml`:
+
+```yaml
+# Library of Ollama Models
+---
+audio: [ ]
+chat: [ llama3.1 ]
+completion: [ ]
+embeddings: [ nomic-embed-text ]
+moderation: [ ]
+multimodal: [ ]
+tts: [ ]
+image_generator: [ ]
+vision_language: [ ]
+```
+
 ## Configuring Views at Runtime
 
 PromptFx views can be configured entirely at runtime, if they are limited to a single prompt with text input and output. To do this, modify the files `views.yaml`, `prompts.yaml`, and `modes.yaml` in the runtime `config\` folder. (Versions of these yaml files are also included in the codebase, but the runtime versions will add to and/or replace the default configurations.)
