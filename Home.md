@@ -51,10 +51,14 @@ By default, tests tagged with `gemini` and `openai` are excluded when running `m
 
 The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
 
-In the `promptfx` folder, release and then platform-specific jars of the `promptfx` executable:
+In the `promptfx` folder, perform release as usual:
 ```bash
 mvn release:prepare
 mvn release:perform
+```
+
+Then checkout the tag created during release and deploy platform-specific releases:
+```bash
 for PLATFORM in windows macos mac64 linux; do
      mvn clean deploy -P$PLATFORM,release -DskipTests;
 done
