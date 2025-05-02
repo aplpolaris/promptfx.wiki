@@ -51,7 +51,7 @@ By default, tests tagged with `gemini` and `openai` are excluded when running `m
 
 The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
 
-To release and then platform-specific jars:
+In the `promptfx` folder, release and then platform-specific jars of the `promptfx` executable:
 ```bash
 mvn release:prepare
 mvn release:perform
@@ -60,7 +60,7 @@ for PLATFORM in windows macos mac64 linux; do
 done
 ```
 
-To build distribution zips (locally):
+Then, in the `promptfx-distribution` folder, build distribution zips (locally):
 ```bash
 git clone https://github.com/googlecode/blaisemath.git
 cd promptfx-distribution
