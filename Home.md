@@ -60,11 +60,11 @@ for PLATFORM in windows macos mac64 linux; do
 done
 ```
 
+> This doesn't quite work for deploying all platform-specific jars to maven central just yet.
+
 Then, in the `promptfx-distribution` folder, build distribution zips (locally):
 ```bash
 git clone https://github.com/googlecode/blaisemath.git
 cd promptfx-distribution
 ./gradlew zipAll
 ```
-
-> Still working on how to deploy multiple platform jars to mvn central.
