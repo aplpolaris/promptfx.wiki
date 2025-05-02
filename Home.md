@@ -51,6 +51,13 @@ By default, tests tagged with `gemini` and `openai` are excluded when running `m
 
 The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
 
+To deploy platform-specific jars:
+```bash
+for PLATFORM in windows macos mac64 linux; do
+     mvn clean deploy -P$PLATFORM,release -DskipTests;
+done
+```
+
 To build locally:
 
 ```bash
