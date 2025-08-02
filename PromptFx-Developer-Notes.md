@@ -2,7 +2,7 @@
 
 PromptFx uses the [Java](https://www.oracle.com/corporate/features/understanding-java-9-modules.html) [module system](https://www.baeldung.com/java-9-modularity), which has some advantages but can complicate the build process. Some common issues and fixes are described below.
 
-# IntelliJ
+## IntelliJ
 
 IntelliJ run/debug configurations (in the `Run/Edit Configurations...` dialog) may need to be modified to run/debug PromptFx.
 
@@ -18,7 +18,7 @@ When running tests within IntelliJ, you may need to add an `--add-reads kotlin.s
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/ad38cf1b-f68b-403f-9efe-550457cb40b2)
 
-# Running Tests
+## Running Tests
 
 PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to customize test execution. In IntelliJ, you can selectively execute integration tests using the `Tags` configuration option in the `Run/Debug Configurations` dialog:
 
@@ -26,7 +26,7 @@ PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to c
 
 By default, tests tagged with `gemini` and `openai` are excluded when running `mvn test` from the command-line. (Working on ways to run groups individually from the command-line but for no swap out the `<excludedGroups>` portion of the `maven-surefire-plugin` in the promptkt pom file.)
 
-# PromptFx Distributions
+# Building Platform-Specific Distributions
 
 The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
 
