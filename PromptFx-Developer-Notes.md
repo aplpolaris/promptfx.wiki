@@ -32,7 +32,7 @@ By default, tests tagged with `gemini` and `openai` are excluded when running `m
 
 Use the platform-specific release profiles `windows macos mac64 linux` to create platform-specific jars and executables, e.g. `mvn package -Plinux`.
 
-# Building Platform-Specific Distributions
+### Platform-Specific Distributions
 
 The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
 
