@@ -26,6 +26,12 @@ PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to c
 
 By default, tests tagged with `gemini` and `openai` are excluded when running `mvn test` from the command-line. (Working on ways to run groups individually from the command-line but for no swap out the `<excludedGroups>` portion of the `maven-surefire-plugin` in the promptkt pom file.)
 
+## Platform-Specific Builds
+
+### Maven Releases
+
+Use the platform-specific release profiles `windows macos mac64 linux` to create platform-specific jars and executables, e.g. `mvn package -Plinux`.
+
 # Building Platform-Specific Distributions
 
 The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
