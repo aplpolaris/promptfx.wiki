@@ -8,7 +8,9 @@ PromptFx is designed to help you (i) rapidly create and test prompts and other g
     - `promptfx-<version>-macos.zip`
     - `promptfx-<version>-linux.zip`
 
-3. **Run the launcher script**:
+3. **Add an API key**. See `README.md` in the unzipped folder for specific instructions.
+
+4. **Run the launcher script**:
     - **Windows**: Double-click `run-windows.bat`
     - **macOS**: Right-click `run-macos.command` → Open (you may need to approve it in Security & Privacy)
     - **Linux**: Run `./run-linux.sh` in the terminal (you may need to `chmod +x` first)
