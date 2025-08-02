@@ -46,14 +46,14 @@ mvn release:prepare
 mvn release:perform
 ```
 
-Then checkout the tag created during release and deploy platform-specific releases:
+Then checkout the tag created during release and create platform-specific releases:
 ```bash
 for PLATFORM in windows macos mac64 linux; do
      mvn package -P$PLATFORM,release -DskipTests;
 done
 ```
 
-> This doesn't quite work for deploying all platform-specific jars to maven central just yet.
+> We'd like to modify this to deploy platform-specific jars to maven central in the future.
 
 Then, in the `promptfx-distribution` folder, build distribution zips (locally):
 ```bash
