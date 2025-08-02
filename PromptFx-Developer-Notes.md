@@ -30,7 +30,11 @@ By default, tests tagged with `gemini` and `openai` are excluded when running `m
 
 ### Maven Releases
 
-Use the platform-specific release profiles `windows macos mac64 linux` to create platform-specific jars and executables, e.g. `mvn package -Plinux`.
+Use the platform-specific release profiles `windows macos mac64 linux` to create platform-specific jars and executables, e.g.
+
+```bash
+mvn package -Plinux -DskipTests
+```
 
 ### Platform-Specific Distributions
 
