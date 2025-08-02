@@ -19,4 +19,4 @@ See `README.md` in the unzipped folder for additional instructions, and [UI Over
 
 ## Developer Notes
 
-See [Developer Notes](https://github.com/aplpolaris/promptfx/wiki/developer-notes).
+See [Developer Notes](https://github.com/aplpolaris/promptfx/wiki/promptfx-developer-notes).
