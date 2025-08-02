@@ -49,7 +49,7 @@ mvn release:perform
 Then checkout the tag created during release and deploy platform-specific releases:
 ```bash
 for PLATFORM in windows macos mac64 linux; do
-     mvn clean deploy -P$PLATFORM,release -DskipTests;
+     mvn package -P$PLATFORM,release -DskipTests;
 done
 ```
 
