@@ -57,7 +57,6 @@ done
 
 Then, in the `promptfx-distribution` folder, build distribution zips (locally):
 ```bash
-git clone https://github.com/googlecode/blaisemath.git
 cd promptfx-distribution
 ./gradlew zipAll
 ```
