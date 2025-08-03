@@ -28,25 +28,39 @@ By default, tests tagged with `gemini` and `openai` are excluded when running `m
 
 ## Platform-Specific Builds
 
+The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
 Use the platform-specific release profiles `windows macos mac64 linux` to create platform-specific jars and executables, e.g.
 
 ```bash
 mvn package -Plinux -DskipTests
 ```
 
+> Before performing a platform-specific build, make sure you've set the right version in `build.gradle.kts`.
+
 # Performing Releases
 
-### Platform-Specific Distributions
+## Performing Releases for Maven Central
 
-The distribution project (`promptfx-distribution`) builds distribution zips for PromptFx using Gradle.
-
-In the `promptfx` folder, perform release as usual:
+1. Ensure all pull requests and code changes are complete, and all tests functional.
+2. Build and release `promptkt`:
 ```bash
+cd promptkt
 mvn release:prepare
 mvn release:perform
 ```
+3. Build and release `promptfx` (using windows as a default profile for release):
+```bash
+cd ../promptfx
+mvn release:prepare
+mvn release:perform -Pwindows
+```
 
-Then checkout the tag created during release and create platform-specific releases:
+## Creating Platform-Specific Artifacts
+
+The `promptfx` project has platform-specific release profiles, allowing for custom executable jars to be built using maven. To prepare these:
+
+1. Checkout the promptfx tag created during release (e.g. `git checkout promptfx-0.11.1`)
+2. Run platform-specific packaging:
 ```bash
 for PLATFORM in windows macos mac64 linux; do
      mvn package -P$PLATFORM,release -DskipTests;
