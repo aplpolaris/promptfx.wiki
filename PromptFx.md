@@ -1,4 +1,4 @@
-# PromptFx Runtime Capabilities and Scripts
+# PromptFx Runtime Capabilities
 
 ## OpenAI API Configuration (e.g. Ollama)
 
@@ -84,6 +84,4 @@ Running PromptFx with this configuration, the following view is added under the 
 
 ![image](https://github.com/user-attachments/assets/338c6cc3-be10-4fa5-a688-9c012f82970e)
 
-## `DocumentQaScript`
-
-NOTE: This script is now maintained in `promptkt`, see https://github.com/aplpolaris/promptfx/wiki/PromptKt#document-qa.
+> You can also use a new category, and a new tab will be added to the navigation bar.
