@@ -63,7 +63,7 @@ The `promptfx` project has platform-specific release profiles, allowing for cust
 2. Run platform-specific packaging:
 ```bash
 for PLATFORM in windows macos mac64 linux; do
-     mvn package -P$PLATFORM,release -DskipTests;
+     mvn install -P$PLATFORM,release -DskipTests;
 done
 ```
 
