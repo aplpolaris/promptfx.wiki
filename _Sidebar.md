@@ -3,6 +3,7 @@
   * [Developer Notes](https://github.com/aplpolaris/promptfx/wiki/promptfx-developer-notes)
 * [[UI Overview]]
   * [[API|API Tab]] views
+  * [[Meta]] Views
   * [[Tools]] views
   * [[Documents]] views
   * [[Text]] views
