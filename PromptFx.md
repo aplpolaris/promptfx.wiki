@@ -1,8 +1,9 @@
 # PromptFx Runtime Capabilities and Scripts
 
-## Ollama Configuration
+## OpenAI API Configuration (e.g. Ollama)
 
-In versions 0.11.0+, you can configure PromptFx to use locally installed Ollama models. Update `config\openai-api-config.yaml` as follows:
+In versions 0.11.1+, you can configure PromptFx to use arbitrary APIs that are OpenAI API compatible, such as [Ollama](https://ollama.com/).
+Update `config\openai-api-config.yaml` as follows:
 
 ```yaml
 # Library of OpenAI API compatible endpoints
@@ -31,6 +32,8 @@ tts: [ ]
 image_generator: [ ]
 vision_language: [ ]
 ```
+
+Then run PromptFx and you should see the models you specified available in the main model dropdowns.
 
 ## Configuring Views at Runtime
 
