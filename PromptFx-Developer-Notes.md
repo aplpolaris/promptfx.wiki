@@ -69,7 +69,10 @@ done
 
 > We'd like to modify this to deploy platform-specific jars to maven central in the future.
 
-Then, in the `promptfx-distribution` folder, build distribution zips (locally):
+Then, in the `promptfx-distribution` folder, construct the distribution zips (locally):
+
+1. Change the versions in `build.gradle.kts` to match the artifacts just created.
+2. Run the distribution script:
 ```bash
 cd promptfx-distribution
 ./gradlew zipAll
