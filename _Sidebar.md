@@ -17,7 +17,7 @@
   * [[PromptKt Tool Chain]]
 * [[PromptFx]]
   * [Ollama and OpenAI API Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#ollama-configuration)
-  * [PromptFx Runtime Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime)
+  * [Runtime View Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime)
 * [[Plugins]]
   * [PromptKt Model Plugins](https://github.com/aplpolaris/promptfx/wiki/Plugins#promptkt-model-plugins)
   * [PromptFx UI Plugins](https://github.com/aplpolaris/promptfx/wiki/Plugins#promptfx-ui-plugins)
