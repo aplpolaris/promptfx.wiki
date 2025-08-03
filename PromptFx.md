@@ -35,6 +35,8 @@ vision_language: [ ]
 
 Then run PromptFx and you should see the models you specified available in the main model dropdowns.
 
+<img width="320" height="325" alt="image" src="https://github.com/user-attachments/assets/9a2ab98f-7a99-40c8-9743-1363a4a21f66" />
+
 ## Configuring Views at Runtime
 
 PromptFx views can be configured entirely at runtime, if they are limited to a single prompt with text input and output. To do this, modify the files `views.yaml`, `prompts.yaml`, and `modes.yaml` in the runtime `config\` folder. (Versions of these yaml files are also included in the codebase, but the runtime versions will add to and/or replace the default configurations.)
