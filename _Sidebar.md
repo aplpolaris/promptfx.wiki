@@ -14,7 +14,7 @@
 * [[PromptKt]]
   * [PromptKt Command-Line Tools](https://github.com/aplpolaris/promptfx/wiki/PromptKt#command-line-utilities)
   * [Task Pipeline (promptkt-pips)](PromptKt-Task-Pipeline)
-  * [[PromptKt Tool Chain]]
+  * [Tool Chain (promptkt-pips)](PromptKt-Tool-Chain)
 * [[PromptFx]]
   * [Ollama and OpenAI API Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#ollama-configuration)
   * [Runtime View Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime)
