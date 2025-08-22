@@ -9,6 +9,17 @@ The PromptKt library provides a number of features for working with LLM APIs, in
 
 Many of these features resemble features of [LangChain](https://python.langchain.com/).
 
+The runnables can be executed as follows. See full details below.
+```bash
+java -cp XX tri.ai.cli.McpCliKt (future)
+java -cp XX tri.ai.cli.PromptBatchRunnerKt
+
+java -cp XX tri.ai.cli.DocumentCliKt
+
+java -cp XX tri.ai.cli.SimpleChatCliKt
+java -cp XX tri.ai.cli.MemoryChatCliKt
+```
+
 # Command-Line Utilities
 
 **NOTE: CLI utilities were changed significantly in versions 0.10.0+.**
