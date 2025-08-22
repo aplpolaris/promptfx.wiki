@@ -1,4 +1,4 @@
-`PromptKt` supports "planning and execution" chains through tool selection and use in the package `tri.ai.tools`.
+`promptkt-pips` supports "planning and execution" chains through tool selection and use in the package `tri.ai.tools`.
 
 # Basic Example
 
