@@ -10,7 +10,7 @@ The PromptKt library provides a number of features for working with LLM APIs, in
 Many of these features resemble features of [LangChain](https://python.langchain.com/).
 
 The runnables can be executed as follows. See full details below.
-```bash
+```
 java -cp XX tri.ai.cli.McpCliKt (future)
 java -cp XX tri.ai.cli.PromptBatchRunnerKt
 
@@ -226,7 +226,44 @@ Options:
   -h, --help  Show this message and exit
 ```
 
-## `PromptBatchRunner`
+## Prompt Utilities
+
+### `McpCliKt`
+
+`tri.ai.cli.McpCliKt` provides an MCP-compatible prompt server, supporting both local (built-in prompt libraries) and remote servers.
+
+```
+Usage: mcp-prompt [<options>] <command> [<args>]...
+
+  Interface to MCP prompt servers - list, fill, and execute prompts
+
+Options:
+  -s, --server=<text>  MCP server URL (use 'local' for local server)
+  -v, --verbose        Verbose output
+  -h, --help           Show this message and exit
+
+Commands:
+  list     List all available prompts from the MCP server
+  get      Get a prompt filled with arguments
+  execute  Execute a prompt - fill it with arguments and display the result
+```
+
+Sample usage:
+```
+# Show help
+java -cp XX tri.ai.cli.McpCliKt --help
+
+# List available prompts  
+java -cp XX tri.ai.cli.McpCliKt list
+
+# Get filled prompt
+java -cp XX tri.ai.cli.McpCliKt get "text-translate/translate" input="Hello world" instruct="French"
+
+# Translate text with verbose output
+java -cp XX tri.ai.cli.McpCliKt --verbose execute "text-translate/translate" input="Hello world" instruct="French"
+```
+
+### `PromptBatchRunner`
 
 `tri.ai.cli.PromptBatchRunnerKt` is designed to execute a batch series of prompts and compile the results in an output file.
 
