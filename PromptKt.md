@@ -9,7 +9,7 @@ The PromptKt library provides a number of features for working with LLM APIs, in
   - a local embedding (vector) database
   - document chunking tools
   - document Q&A pipelines
-- `promptkt-cli` [[Prompkt-CLI]]
+- `promptkt-cli` [[Promptkt-CLI]]
   - command-line chat tools
   - command-line local document management
   - command-line prompt tools
