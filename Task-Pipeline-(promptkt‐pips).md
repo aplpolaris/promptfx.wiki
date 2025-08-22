@@ -1,4 +1,4 @@
-`PromptKt` supports creating an executing generic asynchronous task pipelines with dependencies in the package `tri.ai.pips`.
+`promptkt-pips` supports creating an executing generic asynchronous task pipelines with dependencies in the package `tri.ai.pips`.
 
 # Basic Example
 
