@@ -1,10 +1,18 @@
 The PromptKt library provides a number of features for working with LLM APIs, including:
 
-- document chunking tools
-- a local embedding (vector) database
-- command-line chat tools
-- support for [AI pipelines](https://github.com/aplpolaris/promptfx/wiki/PromptKt-Task-Pipeline) (chaining prompts and/or APIs together)
-- configurable prompt templates with [mustache](https://mustache.github.io/) support
-- a basic [tool chain execution service](https://github.com/aplpolaris/promptfx/wiki/PromptKt-Tool-Chain)
+- `promptkt-core` [[PromptKt-Core]]
+  - configurable prompt templates with [mustache](https://mustache.github.io/) support
+- `promptkt-pips`
+  - support for [AI pipelines](https://github.com/aplpolaris/promptfx/wiki/PromptKt-Task-Pipeline) (chaining prompts and/or APIs together)
+  - a basic [tool chain execution service](https://github.com/aplpolaris/promptfx/wiki/PromptKt-Tool-Chain)
+- `promptkt-docs`
+  - a local embedding (vector) database
+  - document chunking tools
+  - document Q&A pipelines
+- `promptkt-cli`
+  - command-line chat tools
+  - command-line local document management
+  - command-line prompt tools
+
 
 Many of these features resemble features of [LangChain](https://python.langchain.com/)
