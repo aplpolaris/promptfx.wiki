@@ -1,6 +1,4 @@
-# Command-Line Utilities
-
-The runnables can be executed as follows. See full details below.
+`promptkt-cli` provides a number of command-line runnables that can be executed as follows. See full details below.
 ```
 java -cp XX tri.ai.cli.McpCliKt
 java -cp XX tri.ai.cli.PromptBatchRunnerKt
