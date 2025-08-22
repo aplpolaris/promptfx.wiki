@@ -14,7 +14,7 @@ The runnables can be executed as follows. See full details below.
 java -cp XX tri.ai.cli.McpCliKt (future)
 java -cp XX tri.ai.cli.PromptBatchRunnerKt
 
-java -cp XX tri.ai.cli.DocumentCliKt
+java -cp XX tri.ai.cli.DocumentCliRunner
 
 java -cp XX tri.ai.cli.SimpleChatCliKt
 java -cp XX tri.ai.cli.MemoryChatCliKt
