@@ -12,8 +12,10 @@
   * [[Vision]] views
   * [[Integrations]] views
 * [[PromptKt]]
+  * [PromptKt Core (promptkt-core)](PromptKt-Core)
   * [Task Pipeline (promptkt-pips)](PromptKt-Task-Pipeline)
   * [Tool Chain (promptkt-pips)](PromptKt-Tool-Chain)
+  * [Document Q&A (promptkt-docs)](PromptKt-Docs)
   * [Command Line Utilities (promptkt-cli)](PromptKt-CLI)
 * [[PromptFx]]
   * [Ollama and OpenAI API Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#ollama-configuration)
