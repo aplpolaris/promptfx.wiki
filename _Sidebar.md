@@ -13,7 +13,7 @@
   * [[Integrations]] views
 * [[PromptKt]]
   * [PromptKt Command-Line Tools](https://github.com/aplpolaris/promptfx/wiki/PromptKt#command-line-utilities)
-  * [[PromptKt Task Pipeline]]
+  * [[Task-Pipeline-(promptkt‐pips)]]
   * [[PromptKt Tool Chain]]
 * [[PromptFx]]
   * [Ollama and OpenAI API Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#ollama-configuration)
