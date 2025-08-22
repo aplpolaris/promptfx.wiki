@@ -11,7 +11,7 @@ Many of these features resemble features of [LangChain](https://python.langchain
 
 The runnables can be executed as follows. See full details below.
 ```
-java -cp XX tri.ai.cli.McpCliKt (future)
+java -cp XX tri.ai.cli.McpCliKt
 java -cp XX tri.ai.cli.PromptBatchRunnerKt
 
 java -cp XX tri.ai.cli.DocumentCliRunner
@@ -228,7 +228,7 @@ Options:
 
 ## Prompt Utilities
 
-### `McpCliKt`
+### `McpCliKt` (0.12.0+)
 
 `tri.ai.cli.McpCliKt` provides an MCP-compatible prompt server, supporting both local (built-in prompt libraries) and remote servers.
 
