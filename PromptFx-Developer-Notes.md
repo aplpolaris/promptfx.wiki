@@ -52,7 +52,7 @@ mvn release:perform -Pwindows
 
 The `promptfx` sub-module has platform-specific release profiles, allowing for custom executable jars to be built using maven. To prepare these:
 
-1. Checkout the promptfx tag created during release (e.g. `git checkout promptfx-0.11.1`) -- or find this tag in the `target/checkout/` folder after performing the release.
+1. Checkout the promptfx tag created during release (e.g. `git checkout promptfx-meta-0.12.0`) -- or find this tag in the `target/checkout/` folder after performing the release.
 2. Navigate to the `promptfx/` module folder and run platform-specific packaging:
 ```bash
 for PLATFORM in windows macos mac64 linux; do
