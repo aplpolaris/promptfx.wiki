@@ -15,5 +15,3 @@ The PromptKt library provides a number of features for working with LLM APIs, in
   - command-line chat tools
   - command-line local document management
   - command-line prompt tools
-
-Many of these features resemble features of [LangChain](https://python.langchain.com/).
