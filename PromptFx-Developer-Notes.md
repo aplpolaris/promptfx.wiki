@@ -48,6 +48,7 @@ mvn release:prepare
 mvn release:perform -Pwindows
 ```
 3. Navigate to https://central.sonatype.com/ and login, then https://central.sonatype.com/publishing and publish the validated artifacts.
+4. After a half hour or so they should be available at https://central.sonatype.com/namespace/com.googlecode.blaisemath, e.g. https://central.sonatype.com/artifact/com.googlecode.blaisemath/promptfx
 
 ## Creating Platform-Specific Artifacts
 
