@@ -42,22 +42,15 @@ mvn package -Plinux -DskipTests
 ## Performing Releases for Maven Central
 
 1. Ensure all pull requests and code changes are complete, and all tests functional.
-2. Build and release `promptkt`:
+2. Build and release `promptfx` meta-project:
 ```bash
-cd promptkt
-mvn release:prepare
-mvn release:perform
-```
-3. Build and release `promptfx` (using windows as a default profile for release):
-```bash
-cd ../promptfx
 mvn release:prepare
 mvn release:perform -Pwindows
 ```
 
 ## Creating Platform-Specific Artifacts
 
-The `promptfx` project has platform-specific release profiles, allowing for custom executable jars to be built using maven. To prepare these:
+The `promptfx` sub-module has platform-specific release profiles, allowing for custom executable jars to be built using maven. To prepare these:
 
 1. Checkout the promptfx tag created during release (e.g. `git checkout promptfx-0.11.1`)
 2. Run platform-specific packaging:
