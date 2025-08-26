@@ -8,15 +8,18 @@ The PromptFx User Interface is divided into:
 - A parameters panel at the right, where you can adjust model settings, prompt settings, etc. for the view.
 - A "Run" button and status bar, for executing tasks using remote APIs.
 
+PromptFx’s interface is modular: most tabs and views (including custom prompt apps) can be extended or overridden at runtime. Place your own `views.yaml` in `config/` to add or replace UI panels. See [Configuring Views](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime) for details.
+
 # Views
 
 PromptFx has views for testing AI/ML models and for a number of basic applications. These views are organized into tabs on the left side of the UI:
 
-- The [[API Tab]] contains views for testing basic API and model functionality.
-- The [[Tools]] tab contains views for testing prompts.
-- The [[Documents]] tab contains views for working with documents, including document Q&A and other tasks.
-- The [[Text]] tab contains views for natural language processing (NLP) and basic text processing (e.g. summarization, translation, sentiment analysis, etc.)
-- The [[Fun]] tab (beta) contains views that may be less useful, but still fun! (like converting text to emoji, or having the AI chat with itself)
-- The [[Audio]] tab (beta) contains a view for speech-to-text (using OpenAI's Whisper model)
-- The [[Vision]] tab (beta) contains a view for speech-to-image (using OpenAI's DALL-E mdoel)
-- The [[Integrations]] tab (beta) contains sample views that combine NLP tasks with API calls.
+- [[API Tab]] - Access to model playgrounds and API-based tools (completions, chat, embeddings, images, audio, etc.).
+- [[Prompts]] - Tools for prompt library management, template editing, batch prompt scripting, and prompt validation.
+- [[Documents]] - Document Q&A, document search, clustering, text manager, and PDF/snippet preview tools.
+- [[Text]] - Natural language processing tasks, including summarization, translation, entity extraction, sentiment analysis, and more.
+- [[Multimodal]] - Image and audio features, such as speech-to-text, text-to-speech, image generation, and description (Vision/Audio tabs).
+- [[Fun]] - Experimental or playful features (e.g., text-to-emoji, AI self-chat).
+- [[Agents]] - Agentic workflows, tool chaining, and integrations with external APIs or agent plugins.
+- [[Settings]] - Application and session configuration, system info, and runtime diagnostics.
+- [Custom](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime) - User-configured views (if any).
