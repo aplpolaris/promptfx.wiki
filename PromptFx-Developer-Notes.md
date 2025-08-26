@@ -47,6 +47,7 @@ mvn package -Plinux -DskipTests
 mvn release:prepare
 mvn release:perform -Pwindows
 ```
+3. Navigate to https://central.sonatype.com/ and login, then https://central.sonatype.com/publishing and publish the validated artifacts.
 
 ## Creating Platform-Specific Artifacts
 
