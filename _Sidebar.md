@@ -3,14 +3,13 @@
   * [Developer Notes](https://github.com/aplpolaris/promptfx/wiki/promptfx-developer-notes)
 * [[UI Overview]]
   * [[API|API Tab]] views
-  * [[Meta]] Views
-  * [[Tools]] views
+  * [[Prompts]] views
   * [[Documents]] views
   * [[Text]] views
+  * [[Multimodal]] views
   * [[Fun]] views
-  * [[Audio]] views
-  * [[Vision]] views
-  * [[Integrations]] views
+  * [[Agents]] views
+  * [[Settings]] views
 * [[PromptKt]]
   * [PromptKt Core (promptkt-core)](PromptKt-Core)
   * [Task Pipeline (promptkt-pips)](PromptKt-Task-Pipeline)
