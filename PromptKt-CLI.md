@@ -249,13 +249,13 @@ java -cp XX tri.ai.cli.McpCliKt list
 java -cp XX tri.ai.cli.McpCliKt --prompt-library ./my-prompts list
 
 # Get filled prompt
-java -cp XX tri.ai.cli.McpCliKt Cli get "text-translate/translate" input="Hello world" instruct="French"
+java -cp XX tri.ai.cli.McpCliKt get "text-translate/translate" input="Hello world" instruct="French"
 
 # Translate text with verbose output
 java -cp XX tri.ai.cli.McpCliKt --verbose execute "text-translate/translate" input="Hello world" instruct="French"
 
 # Execute with custom McpCliKt 
-java -cp XX tri.ai.cli.McpCli execute --model "gpt-4" "examples/hello-world" name="World"
+java -cp XX tri.ai.cli.McpCliKt execute --model "gpt-4" "examples/hello-world" name="World"
 
 # Start local MCP server on stdio
 java -cp XX tri.ai.cli.McpCliKt start
