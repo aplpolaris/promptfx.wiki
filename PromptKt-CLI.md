@@ -222,17 +222,19 @@ Options:
 ```
 Usage: mcp-prompt [<options>] <command> [<args>]...
 
-  Interface to MCP prompt servers - list, fill, and execute prompts
+  Interface to MCP prompt servers - list, fill, and execute prompts, or start a local server
 
 Options:
-  -s, --server=<text>  MCP server URL (use 'local' for local server)
-  -v, --verbose        Verbose output
-  -h, --help           Show this message and exit
+  -s, --server=<text>           MCP server URL (use 'local' for local server)
+  -p, --prompt-library=<text>   Custom prompt library file or directory path (for local server only)
+  -v, --verbose                 Verbose output
+  -h, --help                    Show this message and exit
 
 Commands:
   list     List all available prompts from the MCP server
   get      Get a prompt filled with arguments
-  execute  Execute a prompt - fill it with arguments and display the result
+  execute  Execute a prompt - fill it with arguments and display the result after calling an LLM
+  start    Start an MCP server on stdio, with locally provided prompts
 ```
 
 Sample usage:
@@ -243,11 +245,20 @@ java -cp XX tri.ai.cli.McpCliKt --help
 # List available prompts  
 java -cp XX tri.ai.cli.McpCliKt list
 
+# Use custom prompt library
+java -cp XX tri.ai.cli.McpCliKt --prompt-library ./my-prompts list
+
 # Get filled prompt
-java -cp XX tri.ai.cli.McpCliKt get "text-translate/translate" input="Hello world" instruct="French"
+java -cp XX tri.ai.cli.McpCliKt Cli get "text-translate/translate" input="Hello world" instruct="French"
 
 # Translate text with verbose output
 java -cp XX tri.ai.cli.McpCliKt --verbose execute "text-translate/translate" input="Hello world" instruct="French"
+
+# Execute with custom McpCliKt 
+java -cp XX tri.ai.cli.McpCli execute --model "gpt-4" "examples/hello-world" name="World"
+
+# Start local MCP server on stdio
+java -cp XX tri.ai.cli.McpCliKt start
 ```
 
 ### `PromptBatchRunner`
