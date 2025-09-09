@@ -13,11 +13,12 @@ A **tool** is an executable with metadata and structured inputs/outputs. Key int
 An **agentic flow** is a means of responding to a user input (e.g. a chat message) with a structured set of tool calls and events. Key interfaces include:
 
 * `tri.ai.core.agent.AgentChat` provides agent chat sessions and associated logging of in-progress events via `AgentChatFlow`
+  * `AgentChatFlow` provides a `Flow<AgentChatEvent>`, where `Flow` is a kotlin coroutine allowing intermediate progress to be "emitted" during execution
 * `tri.ai.core.agent.impl.ToolChainExecutor` (implements `AgentChat`) executes a user request using a set of tools and a "plan and execute" reasoning loop with a chat model
 * `tri.ai.core.agent.impl.JsonToolExecutor` (implements `AgentChat`) executes the same, but using a model API's "tool calling" feature
 * `tri.ai.core.agent.wf` provides a more complex reasoning loop, using a set of tools along with further task planning, execution, and validation capabilities
 
-`AgentChatFlow` provides a `Flow<AgentChatEvent>`, where `Flow` is a kotlin coroutine allowing intermediate progress to be "emitted" during execution. The alternative execution methods above can be used via the CLI or within the PromptFx UI's *Agentic View*.
+The various execution methods above can be used via the CLI or within the PromptFx UI's *Agentic View*.
 
 --------
 
