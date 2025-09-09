@@ -10,6 +10,8 @@
 
 These alternative execution patterns can be used via the CLI or within the PromptFx UI's *Agentic View*.
 
+--------
+
 # Previous Version (through 0.12.0)
 
 `promptkt-pips` supports "planning and execution" chains through tool selection and use in the package `tri.ai.tools`.
