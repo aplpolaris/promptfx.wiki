@@ -17,7 +17,7 @@ An **agentic flow** is a means of responding to a user input (e.g. a chat messag
 * `tri.ai.core.agent.impl.JsonToolExecutor` (implements `AgentChat`) executes the same, but using a model API's "tool calling" feature
 * `tri.ai.core.agent.wf` provides a more complex reasoning loop, using a set of tools along with further task planning, execution, and validation capabilities
 
-These alternative execution patterns can be used via the CLI or within the PromptFx UI's *Agentic View*.
+`AgentChatFlow` provides a `Flow<AgentChatEvent>`, where `Flow` is a kotlin coroutine allowing intermediate progress to be "emitted" during execution. The alternative execution methods above can be used via the CLI or within the PromptFx UI's *Agentic View*.
 
 --------
 
