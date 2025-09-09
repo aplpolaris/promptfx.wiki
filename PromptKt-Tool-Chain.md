@@ -1,3 +1,15 @@
+# Updated Tool/Agent Architecture (0.12.1+)
+
+`promptkt-pips` supports agent "planning and execution" through the `tri.ai.core.agent` and `tri.ai.core.tool` packages. Key interfaces include:
+
+* `tri.ai.core.tool.Executable` defines the core unit of execution, with method signature `fun execute(input: JsonNode, context: ExecContext): JsonNode`
+* `tri.ai.core.agent.AgentChat` provides agent chat sessions and associated logging of in-progress events via `AgentChatFlow`
+* `tri.ai.core.agent.impl.ToolChainExecutor` (implements `AgentChat`) executes a user request using a set of tools and a "plan and execute" reasoning loop with a chat model
+* `tri.ai.core.agent.impl.JsonToolExecutor` (implements `AgentChat`) executes the same, but using a model API's "tool calling" feature
+* `tri.ai.tool.wf` provides a more complex reasoning model, using a set of tools along with further task planning, execution, and validation capabilities
+
+# Previous Version (through 0.12.0)
+
 `promptkt-pips` supports "planning and execution" chains through tool selection and use in the package `tri.ai.tools`.
 
 # Basic Example
