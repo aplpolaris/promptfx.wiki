@@ -8,6 +8,8 @@
 * `tri.ai.core.agent.impl.JsonToolExecutor` (implements `AgentChat`) executes the same, but using a model API's "tool calling" feature
 * `tri.ai.core.agent.wf` provides a more complex reasoning loop, using a set of tools along with further task planning, execution, and validation capabilities
 
+These alternative execution patterns can be used via the CLI or within the PromptFx UI's *Agentic View*.
+
 # Previous Version (through 0.12.0)
 
 `promptkt-pips` supports "planning and execution" chains through tool selection and use in the package `tri.ai.tools`.
