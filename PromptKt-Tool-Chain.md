@@ -6,7 +6,7 @@
 * `tri.ai.core.agent.AgentChat` provides agent chat sessions and associated logging of in-progress events via `AgentChatFlow`
 * `tri.ai.core.agent.impl.ToolChainExecutor` (implements `AgentChat`) executes a user request using a set of tools and a "plan and execute" reasoning loop with a chat model
 * `tri.ai.core.agent.impl.JsonToolExecutor` (implements `AgentChat`) executes the same, but using a model API's "tool calling" feature
-* `tri.ai.tool.wf` provides a more complex reasoning model, using a set of tools along with further task planning, execution, and validation capabilities
+* `tri.ai.core.agent.wf` provides a more complex reasoning model, using a set of tools along with further task planning, execution, and validation capabilities
 
 # Previous Version (through 0.12.0)
 
