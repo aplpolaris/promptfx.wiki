@@ -217,24 +217,32 @@ Options:
 
 ### `McpCliKt` (0.12.0+)
 
-`tri.ai.cli.McpCliKt` provides an MCP-compatible prompt server, supporting both local (built-in prompt libraries) and remote servers.
+`tri.ai.cli.McpCliKt` provides an MCP-compatible prompt server, supporting both local (built-in prompt libraries) and remote servers. This is a *beta* feature, with not all functionality fully supported.
 
 ```
 Usage: mcp-prompt [<options>] <command> [<args>]...
 
-  Interface to MCP prompt servers - list, fill, and execute prompts, or start a local server
+  Interface to MCP prompt servers - list, fill, and execute prompts, list and
+  execute tools, or start a local server
 
 Options:
-  -s, --server=<text>           MCP server URL (use 'local' for local server)
-  -p, --prompt-library=<text>   Custom prompt library file or directory path (for local server only)
-  -v, --verbose                 Verbose output
-  -h, --help                    Show this message and exit
+  -s, --server=<text>          MCP server URL (use 'local' for local server)
+  -p, --prompt-library=<text>  Custom prompt library file or directory path
+                               (for local server only)
+  -t, --tool-library=<text>    FUTURE TBD -- Custom tool library file or
+                               directory path (for local server only)
+  -v, --verbose                Verbose output
+  -h, --help                   Show this message and exit
 
 Commands:
-  list     List all available prompts from the MCP server
-  get      Get a prompt filled with arguments
-  execute  Execute a prompt - fill it with arguments and display the result after calling an LLM
-  start    Start an MCP server on stdio, with locally provided prompts
+  prompts-list     List all available prompts in the MCP server
+  prompts-get      Get a prompt filled with arguments
+  prompts-execute  Execute a prompt - fill it with arguments and display the
+                   result after calling an LLM
+  tools-list       List all available tools from in the MCP server
+  tools-execute    Execute a tool with input and display the result
+  start            Start an MCP server on stdio, with locally provided prompts
+                   and tools
 ```
 
 Sample usage:
@@ -242,20 +250,26 @@ Sample usage:
 # Show help
 java -cp XX tri.ai.cli.McpCliKt --help
 
-# List available prompts  
-java -cp XX tri.ai.cli.McpCliKt list
+# List available prompts
+java -cp XX tri.ai.cli.McpCliKt prompts-list
 
 # Use custom prompt library
-java -cp XX tri.ai.cli.McpCliKt --prompt-library ./my-prompts list
+java -cp XX tri.ai.cli.McpCliKt --prompt-library ./my-prompts prompts-list
 
 # Get filled prompt
-java -cp XX tri.ai.cli.McpCliKt get "text-translate/translate" input="Hello world" instruct="French"
+java -cp XX tri.ai.cli.McpCliKt prompts-get "text-translate/translate" input="Hello world" instruct="French"
 
 # Translate text with verbose output
-java -cp XX tri.ai.cli.McpCliKt --verbose execute "text-translate/translate" input="Hello world" instruct="French"
+java -cp XX tri.ai.cli.McpCliKt --verbose prompts-execute "text-translate/translate" input="Hello world" instruct="French"
 
 # Execute with custom McpCliKt 
-java -cp XX tri.ai.cli.McpCliKt execute --model "gpt-4" "examples/hello-world" name="World"
+java -cp XX tri.ai.cli.McpCliKt prompts-execute --model "gpt-4" "examples/hello-world" name="World"
+
+# List available tools
+java -cp XX tri.ai.cli.McpCliKt tools-list
+
+# Execute tool with given inputs
+java -cp XX tri.ai.cli.McpCliKt tools-execute web_search query="best downhill mountain bike" max_results=3
 
 # Start local MCP server on stdio
 java -cp XX tri.ai.cli.McpCliKt start
