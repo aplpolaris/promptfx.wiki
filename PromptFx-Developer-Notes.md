@@ -14,11 +14,17 @@ When running the PromptFx application within IntelliJ, you'll need to add a few 
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/d588915c-a8bf-47d7-8b34-b1889fe6ba38)
 
+## Running Tests
+
 When running tests within IntelliJ, you may need to add an `--add-reads kotlin.stdlib=kotlinx.coroutines.core`:
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/ad38cf1b-f68b-403f-9efe-550457cb40b2)
 
-## Running Tests
+In some cases, use of test jars may cause tests to fail (class not found exceptions). To fix this in IntelliJ:
+- Open `Edit Configurations...` dialog
+- At the left, click the blue link that says `Edit configuration templates...`
+- Select JUnit, then click the blue link that says `Modify options`
+- Make sure the `Do not use --module-path option` is enabled
 
 PromptFx uses [JUnit5 Tags](https://www.baeldung.com/junit-filtering-tests) to customize test execution. In IntelliJ, you can selectively execute integration tests using the `Tags` configuration option in the `Run/Debug Configurations` dialog:
 
