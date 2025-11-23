@@ -20,7 +20,7 @@ When running tests within IntelliJ, you may need to add an `--add-reads kotlin.s
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/ad38cf1b-f68b-403f-9efe-550457cb40b2)
 
-In some cases, use of test jars may cause tests to fail (class not found exceptions). To fix this in IntelliJ:
+In some cases, use of test jars may cause tests to fail (e.g. `MultimodalChatTestKt` class not found exceptions). To fix this in IntelliJ:
 - Open `Edit Configurations...` dialog
 - At the left, click the blue link that says `Edit configuration templates...`
 - Select JUnit, then click the blue link that says `Modify options`
