@@ -1,3 +1,21 @@
+# Package Overview
+
+- `promptfx-meta` (maven multi-module project)
+  - `promptkt-core` - LLM and prompt engineering, core API definitions.
+  - **PROVIDER PLUGINS**
+    - `promptkt-openai` (`OpenAiPlugin`, `OpenAiApiPlugin`) - OpenAI plugin for prompt engineering and LLM interactions, also supports alternate APIs compatible with the OpenAI API.
+    - `promptkt-gemini` (`GeminiAiPlugin`) - Gemini AI plugin for prompt engineering and LLM interactions.
+    - `promptkt-gemini-sdk` (`GeminiSdkPlugin`) - Gemini AI plugin using Google's official Java SDK for prompt engineering and LLM interactions.
+  - **WORKFLOWS**
+    - `promptkt-pips` - Agent, tool, and pipeline logic.
+    - `promptkt-docs` - Document management and RAG pipelines.
+  - **TOOLING**
+    - `promptkt-mcp` - MCP (Model Context Protocol) server and client implementations.
+    - `promptkt-cli` - Command-line utilities for working with AI and AI pipelines.
+  - **UI**
+    - `promptfx` - LLM demo application.
+    - `promptfx-sample-plugin` - Sample plugin demonstrating NavigableWorkspaceView.
+
 # Building PromptFx
 
 PromptFx uses the [Java](https://www.oracle.com/corporate/features/understanding-java-9-modules.html) [module system](https://www.baeldung.com/java-9-modularity), which has some advantages but can complicate the build process. Some common issues and fixes are described below.
