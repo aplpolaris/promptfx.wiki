@@ -46,12 +46,6 @@ The `Prompt Template` view is for experimenting with prompts. Enter the template
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/3a1d64b7-ecb8-49df-933b-458776351c36)
 
-# Prompt Validator View
-
-The `Prompt Validator` view is for testing an initial prompt using a secondary evaluation prompt. This needs more development, but could be useful for trying out a series of two prompts, e.g. generate some JSON and then check that the JSON is valid.
-
-![image](https://github.com/aplpolaris/promptfx/assets/13057929/d815882f-47d0-49ce-ad81-c30c69bdb26d)
-
 # Prompt Trace History View
 
 The `Prompt Trace History` view can be used to view a log of most prompt executions that have been run in PromptFx. You can also filter by view, by model, by status (`success`, `error`, or `missing value`), and by type (`intermediate result`, `final result`, or `unknown`). You can also export the list of filtered prompt traces as a JSON file.
@@ -59,3 +53,9 @@ The `Prompt Trace History` view can be used to view a log of most prompt executi
 You can also use context menus to (i) open a result in the `Prompt Trace History` view, or (ii) "send" a result in the history view to the template view or a compatible processing view.
 
 ![image](https://github.com/user-attachments/assets/78cee0aa-ba8a-44f9-b142-84dec7590a54)
+
+# Prompt Validator View
+
+The `Prompt Validator` view is for testing an initial prompt using a secondary evaluation prompt. This needs more development, but could be useful for trying out a series of two prompts, e.g. generate some JSON and then check that the JSON is valid.
+
+![image](https://github.com/aplpolaris/promptfx/assets/13057929/d815882f-47d0-49ce-ad81-c30c69bdb26d)
