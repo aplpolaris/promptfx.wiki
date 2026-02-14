@@ -16,10 +16,10 @@ PromptFx has views for testing AI/ML models and for a number of basic applicatio
 
 - [[API Tab]] - Access to model playgrounds and API-based tools (completions, chat, embeddings, images, audio, etc.).
 - [[Prompts]] - Tools for prompt library management, template editing, batch prompt scripting, and prompt validation.
-- [[Documents]] - Document Q&A, document search, clustering, text manager, and PDF/snippet preview tools.
 - [[Text]] - Natural language processing tasks, including summarization, translation, entity extraction, sentiment analysis, and more.
+- [[Documents]] - Document Q&A, document search, clustering, text manager, and PDF/snippet preview tools.
 - [[Multimodal]] - Image and audio features, such as speech-to-text, text-to-speech, image generation, and description (Vision/Audio tabs).
-- [[Fun]] - Experimental or playful features (e.g., text-to-emoji, AI self-chat).
+- [[MCP]] - Support for Model Context Protocol (MCP) servers and prompts/resources/tools. (See https://modelcontextprotocol.io/.)
 - [[Agents]] - Agentic workflows, tool chaining, and integrations with external APIs or agent plugins.
 - [[Settings]] - Application and session configuration, system info, and runtime diagnostics.
-- [Custom](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime) - User-configured views (if any).
+- [Custom](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime) - Uncategorized and user-configured views.
