@@ -7,9 +7,9 @@
   * [[Text]] views
   * [[Documents]] views
   * [[Multimodal]] views
-  * [[Fun]] views
   * [[Agents]] views
   * [[Settings]] views
+  * [[Custom]] views
 * [[PromptKt]]
   * [PromptKt Core (promptkt-core)](PromptKt-Core)
   * [Task Pipeline (promptkt-pips)](PromptKt-Task-Pipeline)
