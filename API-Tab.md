@@ -6,7 +6,7 @@ The **Models** view is shown below. The view at left shows a full list of models
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/e1a14c6b-e546-42db-902a-fa2a19109076)
 
-# Text API views
+# Chat API views
 
 The **Chat** view shows a basic chat with support for a system message, user messages, and assistant messages. This exposes many API options for sampling, input, and output, but the exact set of supported parameters may vary by model. See https://platform.openai.com/docs/api-reference/chat for API details.
 
@@ -20,7 +20,7 @@ The **Completions** view allows you to perform basic text completions using text
 
 ![image](https://github.com/aplpolaris/promptfx/assets/13057929/5e87146a-cd29-4c95-bcf3-f3caf4af30fb)
 
-# Audio/Visual API views
+# Multimodal API views
 
 PromptFx has limited support for OpenAI's audio, speech, and images endpoints.
 
@@ -38,7 +38,7 @@ The **Images** view generates an image from text, using OpenAI's DALLE2 or DALLE
 
 # Advanced API views
 
-PromptFx supports OpenAI and Gemini `embeddings/` and OpenAI `moderations/` endpoints. We anticipate future support for `files/` and `fine_tuning/`.
+PromptFx supports OpenAI and Gemini `embeddings/` and OpenAI `moderations/` endpoints. Additional endpoints may be supported in the future.
 
 For embeddings, enter text at left to see embeddings calculated (separately for each line) at right. The view allows you to set a custom output dimensionality to get smaller vectors. See https://platform.openai.com/docs/api-reference/embeddings for API details.
 
