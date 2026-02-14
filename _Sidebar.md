@@ -4,8 +4,8 @@
 * [[UI Overview]]
   * [[API|API Tab]] views
   * [[Prompts]] views
-  * [[Documents]] views
   * [[Text]] views
+  * [[Documents]] views
   * [[Multimodal]] views
   * [[Fun]] views
   * [[Agents]] views
