@@ -16,6 +16,7 @@
   * [Task Pipeline (promptkt-pips)](PromptKt-Task-Pipeline)
   * [Tool Chain (promptkt-pips)](PromptKt-Tool-Chain)
   * [Document Q&A (promptkt-docs)](PromptKt-Docs)
+  * [MCP Client/Server (promptkt-mcp)](PromptKt-MCP)
   * [Command Line Utilities (promptkt-cli)](PromptKt-CLI)
 * [[PromptFx]]
   * [Ollama and OpenAI API Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#ollama-configuration)
