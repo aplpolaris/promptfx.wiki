@@ -7,6 +7,7 @@
   * [[Text]] views
   * [[Documents]] views
   * [[Multimodal]] views
+  * [[MCP]] views
   * [[Agents]] views
   * [[Settings]] views
   * [[Custom]] views
