@@ -13,6 +13,7 @@
   * [[Custom]] views
 * [[PromptKt]]
   * [PromptKt Core (promptkt-core)](PromptKt-Core)
+  * [PromptKt Provider Plugins](https://github.com/aplpolaris/promptfx/wiki/Plugins#promptkt-model-plugins)
 * [[PromptEx]]
   * [Task Pipeline (promptex-pips)](PromptEx-Task-Pipeline)
   * [Tool Chain (promptex-pips)](PromptEx-Tool-Chain)
@@ -23,6 +24,4 @@
 * [[PromptFx]]
   * [Ollama and OpenAI API Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#ollama-configuration)
   * [Runtime View Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime)
-* [[Plugins]]
-  * [PromptKt Model Plugins](https://github.com/aplpolaris/promptfx/wiki/Plugins#promptkt-model-plugins)
   * [PromptFx UI Plugins](https://github.com/aplpolaris/promptfx/wiki/Plugins#promptfx-ui-plugins)
