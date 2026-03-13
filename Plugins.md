@@ -1,6 +1,6 @@
 # PromptFx Plugin Development
 
-## PromptKt Model Plugins
+## PromptKt Provider Plugins
 
 Model plugins are part of the `promptkt` package (or could potentially in the future be located in a separate package).
 
