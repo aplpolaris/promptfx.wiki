@@ -23,9 +23,7 @@ PromptFx uses the [Java](https://www.oracle.com/corporate/features/understanding
 
 ## IntelliJ
 
-IntelliJ run/debug configurations (in the `Run/Edit Configurations...` dialog) may need to be modified to run/debug PromptFx.
-
-When running the PromptFx application within IntelliJ, you'll need to add a few VM options to explicitly open modules for use with `TornadoFx`:
+IntelliJ run/debug configurations (in the `Run/Edit Configurations...` dialog) may need to be modified to run/debug PromptFx. Add the following VM options to explicitly open modules for use with `TornadoFx`:
 
 - ``--add-reads kotlin.stdlib=kotlinx.coroutines.core``
 
