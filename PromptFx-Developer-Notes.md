@@ -1,11 +1,12 @@
 # Package Overview
 
-- `promptfx-meta` (maven multi-module project)
+- `promptkt` (maven multi-module project)
   - `promptkt-core` - LLM and prompt engineering, core API definitions.
   - **PROVIDER PLUGINS**
-    - `promptkt-openai` (`OpenAiPlugin`, `OpenAiApiPlugin`) - OpenAI plugin for prompt engineering and LLM interactions, also supports alternate APIs compatible with the OpenAI API.
-    - `promptkt-gemini` (`GeminiAiPlugin`) - Gemini AI plugin for prompt engineering and LLM interactions.
-    - `promptkt-gemini-sdk` (`GeminiSdkPlugin`) - Gemini AI plugin using Google's official Java SDK for prompt engineering and LLM interactions.
+    - `promptkt-provider-openai` (`OpenAiPlugin`, `OpenAiApiPlugin`) - OpenAI plugin for prompt engineering and LLM interactions, also supports alternate APIs compatible with the OpenAI API.
+    - `promptkt-provider-gemini` (`GeminiAiPlugin`) - Gemini AI plugin for prompt engineering and LLM interactions.
+    - `promptkt-provider-gemini-sdk` (`GeminiSdkPlugin`) - Gemini AI plugin using Google's official Java SDK for prompt engineering and LLM interactions.
+    - `promptkt-provider-sample` (`SampleTextPlugin`) - Sample TextPlugin provider implementation.
   - **WORKFLOWS**
     - `promptkt-pips` - Agent, tool, and pipeline logic.
     - `promptkt-docs` - Document management and RAG pipelines.
