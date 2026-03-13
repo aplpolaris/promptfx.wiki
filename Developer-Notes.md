@@ -1,5 +1,7 @@
 # Package Overview
 
+<img width="1220" height="404" alt="image" src="https://github.com/user-attachments/assets/aa2d4974-d6d4-4193-9020-26b527eaddc4" />
+
 - `promptkt` (maven multi-module project) - PromptKt: core API and TextPlugin provider implementations.
   - `promptkt-core` - LLM and prompt engineering, core API definitions.
   - `promptkt-provider-openai` - OpenAI plugin for prompt engineering and LLM interactions, also supports alternate APIs compatible with the OpenAI API.
