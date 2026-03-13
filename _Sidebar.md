@@ -19,7 +19,7 @@
   * [Document Q&A (promptkt-docs)](PromptKt-Docs)
   * [MCP Client/Server (promptkt-mcp)](PromptKt-MCP)
 * [[PromptRt]]
-  * [Command Line Utilities (promptkt-cli)](PromptKt-CLI)
+  * [Command Line Utilities (promptrt-cli)](PromptRt-CLI)
 * [[PromptFx]]
   * [Ollama and OpenAI API Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#ollama-configuration)
   * [Runtime View Configuration](https://github.com/aplpolaris/promptfx/wiki/PromptFx#configuring-views-at-runtime)
