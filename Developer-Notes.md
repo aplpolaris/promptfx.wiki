@@ -69,7 +69,7 @@ mvn package -Plinux -DskipTests
 ## Performing Releases for Maven Central
 
 1. Ensure all pull requests and code changes are complete, and all tests functional.
-2. Build and release meta-projects in order `promptkt`, `promptex`, `promptrt`, `promptfx`. For each of these folders, do:
+2. Build and release meta-projects in order `promptkt`, `promptex`, `promptrt`, `promptfx`. (If patching specific libraries, okay to release a subset of these, but major.minor versions should match.) For each of these folders, do:
 ```bash
 mvn release:prepare
 mvn release:perform -Pwindows
