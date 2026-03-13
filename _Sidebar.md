@@ -14,10 +14,10 @@
 * [[PromptKt]]
   * [PromptKt Core (promptkt-core)](PromptKt-Core)
 * [[PromptEx]]
-  * [Task Pipeline (promptkt-pips)](PromptKt-Task-Pipeline)
-  * [Tool Chain (promptkt-pips)](PromptKt-Tool-Chain)
-  * [Document Q&A (promptkt-docs)](PromptKt-Docs)
-  * [MCP Client/Server (promptkt-mcp)](PromptKt-MCP)
+  * [Task Pipeline (promptex-pips)](PromptEx-Task-Pipeline)
+  * [Tool Chain (promptex-pips)](PromptEx-Tool-Chain)
+  * [Document Q&A (promptex-docs)](PromptEx-Docs)
+  * [MCP Client/Server (promptex-mcp)](PromptEx-MCP)
 * [[PromptRt]]
   * [Command Line Utilities (promptrt-cli)](PromptRt-CLI)
 * [[PromptFx]]
