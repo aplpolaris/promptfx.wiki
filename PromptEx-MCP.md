@@ -1,4 +1,4 @@
-# PromptKt MCP
+# PromptEx MCP
 
 This module provides MCP (Model Context Protocol) server and client implementations for Kotlin.
 See the [Model Context Protocol](https://modelcontextprotocol.io/) specification for details on the protocol and methods.
