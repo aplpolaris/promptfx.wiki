@@ -1,5 +1,5 @@
 * [[Home]]
-  * [Module Overview](https://github.com/aplpolaris/promptfx/wiki/package-overview)
+  * [Module Overview](https://github.com/aplpolaris/promptfx/wiki/module-overview)
   * [Installation & Troubleshooting](https://github.com/aplpolaris/promptfx/wiki#installing-and-running-promptfx)
   * [Developer Notes](https://github.com/aplpolaris/promptfx/wiki/developer-notes)
 * [[UI Overview]]
