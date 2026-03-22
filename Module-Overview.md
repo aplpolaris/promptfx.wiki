@@ -1,4 +1,4 @@
-# Package Overview
+# Module Overview
 
 <p align="center">
 <img width="570" height="179" alt="image" src="https://github.com/user-attachments/assets/a1a894af-8938-4abe-8631-0696b17ccb8d" />
