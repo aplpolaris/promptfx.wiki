@@ -1,6 +1,7 @@
 * [[Home]]
   * [Installation & Troubleshooting](https://github.com/aplpolaris/promptfx/wiki#installing-and-running-promptfx)
   * [Developer Notes](https://github.com/aplpolaris/promptfx/wiki/developer-notes)
+  * [Package Overview](https://github.com/aplpolaris/promptfx/wiki/package-overview)
 * [[UI Overview]]
   * [[API|API Tab]] views
   * [[Prompts]] views
